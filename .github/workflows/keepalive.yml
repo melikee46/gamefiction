@@ -1,8 +1,6 @@
 name: Supabase Keep-Alive
 
 on:
-  schedule:
-    - cron: '17 5 * * *'
   workflow_dispatch:
 
 jobs:

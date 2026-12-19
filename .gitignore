@@ -2,3 +2,17 @@ node_modules
 dist
 .DS_Store
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.sqlite
+*.db
+*.bak
+*.old
+.vscode/
+.idea/
+coverage/
+.supabase/
+supabase/.temp/

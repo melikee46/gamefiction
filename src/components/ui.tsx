@@ -89,7 +89,6 @@ export function ConnectionStatus() {
 export function ScreenShell({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
     <main className={`screen ${dark ? 'theme-dark' : ''}`}>
-      <ConnectionStatus />
       {children}
     </main>
   )

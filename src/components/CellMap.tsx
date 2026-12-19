@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { Badge, Button, Card, ScreenShell, useOnlineStatus } from './ui'
 import { BlueprintCellSvg, FULL_CELL_VIEWBOX } from './BlueprintCellSvg'
-import { IconBadge, IconCheck, IconLock, IconStatusDot, IconUser } from './Icons'
+import { IconBadge, IconCheck, IconLock, IconLogout, IconStatusDot, IconUser } from './Icons'
+import { JuniorSteps } from './JuniorSteps'
 import { characters, contentVersion, levelsData, team, uiText } from '../content'
 import type { GameState } from '../game/state'
 import type { LearningOutcome } from '../game/types'
@@ -14,6 +15,8 @@ const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '
 export function CellMap({
   state,
   forceOffline = false,
+  displayName,
+  onLogout,
   onSelectLevel,
   onOpenGeneral,
   onChangeCharacter,
@@ -21,6 +24,8 @@ export function CellMap({
 }: {
   state: GameState
   forceOffline?: boolean
+  displayName?: string
+  onLogout?: () => void
   onSelectLevel: (levelId: string, startCardId?: string) => void
   onOpenGeneral: () => void
   onChangeCharacter: () => void
@@ -78,8 +83,23 @@ export function CellMap({
               Altın
             </span>
           )}
+          {onLogout && (
+            <button type="button" className="logout-btn" onClick={onLogout}>
+              <IconLogout size={14} />
+              {uiText.auth.logoutButton}
+            </button>
+          )}
         </div>
       </header>
+
+      {onLogout && <JuniorSteps activeStep={1} />}
+
+      {displayName && (
+        <div className="junior-greeting">
+          <IconUser size={15} />
+          <span>{displayName}</span>
+        </div>
+      )}
 
       {forceOffline && (
         <div style={{ marginBottom: 8 }}>
@@ -227,14 +247,10 @@ export function CellMap({
       </Card>
 
       <div className="badge-row">
-        <Link className="back" to="/mentor">
-          Mentor ekranı
-        </Link>
         <Link className="back microcopy" to="/demo/hakkinda">
           v{APP_VERSION} · {contentVersion.surum} · {contentVersion.taslakSayisi}/{contentVersion.toplamKart} taslak
         </Link>
       </div>
-      <small className="draft-label">{uiText.draftLabel}</small>
     </ScreenShell>
   )
 }

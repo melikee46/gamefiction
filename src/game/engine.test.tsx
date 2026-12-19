@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { cards, generalScenario, levelsData, uiText } from '../content'
+import { BadgeGrid } from '../components/BadgeGrid'
 import { CellMap } from '../components/CellMap'
 import { OperatorSilhouette } from '../components/OperatorSilhouette'
 import { Demo } from '../pages/Demo'
 import { GeneralScenario } from '../pages/GeneralScenario'
+import { Login } from '../pages/Login'
+import { MentorPanel } from '../pages/MentorPanel'
+import { clearMemorySessionForTests, clearSession, saveSession } from '../lib/auth'
 import { initialState } from './state'
 import { stepCriticalScenario } from './engine'
 import type { GameCard } from './types'
@@ -156,6 +160,8 @@ describe('oyun motoru simülasyon, seviye ve fuzz testleri', () => {
           </MemoryRouter>,
         )
         expect(html).toContain(uiText.draftLabel)
+        expect(html).not.toContain('VIDEO YER TUTUCUSU')
+        expect(html).not.toContain('Yerel mod')
       }
     }
 
@@ -172,5 +178,66 @@ describe('oyun motoru simülasyon, seviye ve fuzz testleri', () => {
       )
       expect(html).toContain(uiText.draftLabel)
     }
+  })
+
+  it('giriş sayfası ilk adımda yalnızca iki rol kartı gösterir; demo hesabı ve form göstermez', () => {
+    clearMemorySessionForTests()
+    clearSession()
+    const html = renderToStaticMarkup(
+      <MemoryRouter initialEntries={['/']}>
+        <Login />
+      </MemoryRouter>,
+    )
+    expect(html).toContain(uiText.auth.juniorCardTitle)
+    expect(html).toContain(uiText.auth.mentorCardTitle)
+    expect(html).not.toContain('<input')
+    expect(html).not.toContain('Demo hesapları')
+    expect(html).not.toContain('JR-1042')
+    expect(html).not.toContain('mehmet.usta@opsia.demo')
+    expect(html).not.toContain('Yerel mod')
+    expect(html).not.toContain(uiText.draftLabel)
+  })
+
+  it('sadeleştirilmiş mentor paneli junior listesini ve durum etiketlerini gösterir; kod ve ikinci PIN içermez', () => {
+    saveSession({
+      role: 'mentor',
+      displayName: 'Mehmet Usta',
+      identifier: 'mehmet.usta@opsia.demo',
+    })
+    const html = renderToStaticMarkup(
+      <MemoryRouter initialEntries={['/mentor-panel']}>
+        <MentorPanel />
+      </MemoryRouter>,
+    )
+    clearSession()
+    clearMemorySessionForTests()
+
+    expect(html).toContain('Deniz Kaya')
+    expect(html).toContain('Emre Demir')
+    expect(html).toContain('Selin Aydın')
+    expect(html).toContain(uiText.mentorPanel.statusLabels.egitimde)
+    expect(html).toContain(uiText.mentorPanel.statusLabels.bekliyor)
+    expect(html).toContain(uiText.mentorPanel.statusLabels.onaylandi)
+    expect(html).not.toContain('8 karakterli')
+    expect(html).not.toContain("Mentor PIN'i")
+    expect(html).not.toContain('onay verdin')
+    expect(html).not.toContain('Yerel mod')
+    expect(html).not.toContain(uiText.draftLabel)
+  })
+
+  it('rozet ızgarası çizgi SVG ikonlarını kazanılmış ve kilitli durumlarda çizer', () => {
+    const html = renderToStaticMarkup(
+      <BadgeGrid
+        state={{
+          ...initialState,
+          digitalBadge: true,
+          tamamlananSeviyeler: ['s1'],
+        }}
+      />,
+    )
+    expect(html).toContain('data-badge-id="dijital" data-earned="true"')
+    expect(html).toContain('data-badge-id="altin" data-earned="false"')
+    expect(html).toContain('badge-icon-wrap is-earned')
+    expect(html).toContain('stroke-width="1.7"')
   })
 })

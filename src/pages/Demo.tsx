@@ -1,22 +1,25 @@
-import { useSearchParams } from 'react-router-dom'
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useEffect, useMemo, useState } from 'react'
 import { characters, cards as criticalCards, levelsData, uiText } from '../content'
-import { initialKkd, initialState, loadState, markDaily, saveState } from '../game/state'
+import { initialState, loadState, markDaily, saveState } from '../game/state'
 import type { GameState, KkdState } from '../game/state'
 import type { GameCard, GameOption } from '../game/types'
 import { OperatorSilhouette } from '../components/OperatorSilhouette'
-import { ScenarioArt, VideoSlot } from '../components/ScenarioArt'
-import { Badge, Button, Card, ProgressBar, ScreenShell } from '../components/ui'
+import { ScenarioArt } from '../components/ScenarioArt'
+import { Badge, Button, Card, ScreenShell } from '../components/ui'
+import { BadgeGrid } from '../components/BadgeGrid'
+import { JuniorSteps } from '../components/JuniorSteps'
 import { CellMap } from '../components/CellMap'
 import { GeneralScenario } from './GeneralScenario'
-import { MentorAsk } from './Mentor'
 import { flushEventQueue, recordCompletion, recordEvent } from '../lib/supabase'
+import { clearSession, loadSession } from '../lib/auth'
+import { isJuniorApproved } from '../lib/mentorStore'
 import { SafeContentScreen } from '../components/ErrorBoundary'
 import { triggerCautionFeedback, useAudioFeedback } from '../lib/feedback'
-import { IconAlert, IconBadge, IconCheck, IconLock, IconStop, IconVolume } from '../components/Icons'
+import { IconAlert, IconCheck, IconClock, IconLogout, IconStop, IconVolume } from '../components/Icons'
 
 type Character = typeof characters[number]
-type Phase = 'select' | 'menu' | 'general' | 'mentor' | 'play' | 'result' | 'rewind' | 'summary' | 'badges'
+type Phase = 'select' | 'menu' | 'general' | 'play' | 'result' | 'rewind' | 'summary' | 'badges'
 
 function findLevelAndCard(targetCardId: string): {
   levelId: string
@@ -163,20 +166,24 @@ function CharacterSelect({
 }
 
 function LevelSummary({
+  state,
+  displayName,
   levelTitle,
   earnedOutcomes,
   stopCount,
-  showMentorAction,
+  mentorApproved,
+  onLogout,
   onToBadges,
-  onToMentor,
   onBackToMap,
 }: {
+  state: GameState
+  displayName?: string
   levelTitle: string
   earnedOutcomes: string[]
   stopCount: number
-  showMentorAction: boolean
+  mentorApproved: boolean
+  onLogout?: () => void
   onToBadges: () => void
-  onToMentor: () => void
   onBackToMap: () => void
 }) {
   const t = uiText.summary
@@ -184,12 +191,24 @@ function LevelSummary({
     <ScreenShell>
       <header className="topbar">
         <span className="wordmark">{uiText.brand}</span>
-        <Badge className="is-ok">Tamamlandı</Badge>
+        <div className="badge-stack">
+          <Badge className="is-ok">Tamamlandı</Badge>
+          {onLogout && (
+            <button type="button" className="logout-btn" onClick={onLogout}>
+              <IconLogout size={14} />
+              {uiText.auth.logoutButton}
+            </button>
+          )}
+        </div>
       </header>
+      {onLogout && <JuniorSteps activeStep={3} />}
       <div className="demo-copy">
         <span className="eyebrow">{t.eyebrow}</span>
         <h1>{t.title}</h1>
-        <p className="muted">{levelTitle}</p>
+        <p className="muted">
+          {displayName ? `${displayName} · ` : ''}
+          {levelTitle}
+        </p>
       </div>
       <Card>
         <strong className="eyebrow">{t.outcomesTitle}</strong>
@@ -205,10 +224,21 @@ function LevelSummary({
           <span>{t.stopCountLabel}</span>
           <strong className="mono">{stopCount}</strong>
         </div>
+        <div className="metric-row">
+          <span>{t.mentorEvaluationLabel}</span>
+          <Badge className={mentorApproved ? 'is-ok' : 'is-accent'}>
+            {mentorApproved ? <IconCheck size={12} /> : <IconClock size={12} />}
+            {mentorApproved ? t.mentorApproved : t.mentorPending}
+          </Badge>
+        </div>
         <p className="muted microcopy" style={{ marginTop: 8, marginBottom: 0 }}>
           {t.stopCountNote}
         </p>
       </Card>
+      <div className="section-title" style={{ marginTop: 14 }}>
+        {uiText.badgesScreen.title}
+      </div>
+      <BadgeGrid state={state} compact />
       <Card dark>
         <p className="muted microcopy" style={{ margin: 0 }}>
           {t.body}
@@ -216,83 +246,83 @@ function LevelSummary({
       </Card>
       <div className="stack" style={{ marginTop: 14 }}>
         <Button onClick={onToBadges}>{t.toBadges}</Button>
-        {showMentorAction && (
-          <Button variant="safe" onClick={onToMentor}>
-            {t.toMentor}
-          </Button>
-        )}
         <Button variant="ghost" onClick={onBackToMap}>
           {t.toMap}
         </Button>
       </div>
-      <small className="draft-label">{uiText.draftLabel}</small>
     </ScreenShell>
   )
 }
 
-function BadgesScreen({ state, onBack }: { state: GameState; onBack: () => void }) {
+function BadgesScreen({
+  state,
+  onLogout,
+  onBack,
+}: {
+  state: GameState
+  onLogout?: () => void
+  onBack: () => void
+}) {
   const t = uiText.badgesScreen
-  const isEarned = (id: string) => {
-    if (id === 'dijital') return state.digitalBadge || state.tamamlananSeviyeler.includes('s1')
-    if (id === 'depolanmis-enerji') return state.tamamlananSeviyeler.includes('s2')
-    if (id === 'tekrar') return state.tamamlananSeviyeler.includes('s3')
-    if (id === 'altin') return state.goldBadge
-    return false
-  }
 
   return (
     <ScreenShell>
       <header className="topbar">
         <span className="wordmark">{uiText.brand}</span>
-        <Badge>{t.title}</Badge>
+        <div className="badge-stack">
+          <Badge>{t.title}</Badge>
+          {onLogout && (
+            <button type="button" className="logout-btn" onClick={onLogout}>
+              <IconLogout size={14} />
+              {uiText.auth.logoutButton}
+            </button>
+          )}
+        </div>
       </header>
+      {onLogout && <JuniorSteps activeStep={4} />}
       <div className="demo-copy">
         <span className="eyebrow">{t.eyebrow}</span>
         <h1>{t.title}</h1>
         <p className="muted">{t.subtitle}</p>
       </div>
-      <div className="badge-grid">
-        {levelsData.rozetler.map((badge) => {
-          const earned = isEarned(badge.id)
-          const mentorLocked = badge.durum === 'mentor_kilitli' && !earned
-          return (
-            <div
-              key={badge.id}
-              className={`badge-tile ${earned ? 'is-earned' : ''} ${mentorLocked ? 'is-locked' : ''}`}
-            >
-              <span className={`badge ${earned ? 'is-accent' : ''}`}>
-                {earned ? <IconBadge size={12} /> : <IconLock size={12} />}
-                {earned ? t.earned : mentorLocked ? t.mentorRequired : t.locked}
-              </span>
-              <strong>{badge.baslik}</strong>
-              <p>{badge.aciklama}</p>
-            </div>
-          )
-        })}
-      </div>
+      <BadgeGrid state={state} />
       <Button variant="ghost" onClick={onBack}>
         {t.backToMap}
       </Button>
-      <small className="draft-label">{uiText.draftLabel}</small>
     </ScreenShell>
   )
 }
 
 export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
+  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const modParam = searchParams.get('mod')
   const juryMode = modParam === 'jüri' || modParam === 'juri'
+  const showcasePlay = searchParams.get('vitrin') === 'play'
   const requestedCardId = searchParams.get('kart')
+  const session = loadSession()
+  const isJuniorSession = session?.role === 'junior'
+  const needsLogin = !requestedCardId && !juryMode && !forceOffline && !isJuniorSession && !showcasePlay
 
-  const [state, setState] = useState<GameState>(() =>
-    juryMode ? { ...initialState } : loadState(),
-  )
+  const [state, setState] = useState<GameState>(() => {
+    if (juryMode) return { ...initialState }
+    const loaded = loadState()
+    if (isJuniorSession && session) {
+      return {
+        ...loaded,
+        karakter: loaded.karakter ?? characters[0].id,
+        oyuncuAdi: session.displayName,
+      }
+    }
+    return loaded
+  })
 
   const initialTarget = requestedCardId ? findLevelAndCard(requestedCardId) : null
-  const [activeLevelId, setActiveLevelId] = useState<string>(() => initialTarget?.levelId ?? 's1')
+  const requestedLevel = searchParams.get('seviye')
+  const [activeLevelId, setActiveLevelId] = useState<string>(() => initialTarget?.levelId ?? (['s1', 's2', 's3'].includes(requestedLevel ?? '') ? requestedLevel! : 's1'))
   const [variantIndex, setVariantIndex] = useState<number>(() => initialTarget?.variantIndex ?? 0)
   const [phase, setPhase] = useState<Phase>(() =>
-    requestedCardId ? 'play' : state.karakter ? 'menu' : 'select',
+    requestedCardId ? 'play' : showcasePlay ? 'select' : isJuniorSession ? 'menu' : state.karakter ? 'menu' : 'select',
   )
   const [cardId, setCardId] = useState<string>(requestedCardId || 'kritik-01')
   const [result, setResult] = useState<GameOption | null>(null)
@@ -338,6 +368,24 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
     }, 1250)
     return () => window.clearTimeout(timer)
   }, [phase, forceOffline])
+
+  if (needsLogin) {
+    return <Navigate to="/" replace />
+  }
+
+  const displayName = isJuniorSession && session ? session.displayName : state.oyuncuAdi || undefined
+
+  const handleLogout = isJuniorSession
+    ? () => {
+        clearSession()
+        navigate('/', { replace: true })
+      }
+    : undefined
+
+  const mentorApproved = isJuniorSession && session ? isJuniorApproved(session.identifier) : false
+  const effectiveState: GameState = mentorApproved
+    ? { ...state, goldBadge: true, mentorApproved: true }
+    : state
 
   if (!card) {
     return (
@@ -516,8 +564,10 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
       <div className="phone-stage">
         <div className="phone">
           <CellMap
-            state={state}
+            state={effectiveState}
             forceOffline={forceOffline}
+            displayName={displayName}
+            onLogout={handleLogout}
             onSelectLevel={startLevel}
             onOpenGeneral={() => setPhase('general')}
             onChangeCharacter={() => setPhase('select')}
@@ -548,21 +598,13 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
     )
   }
 
-  if (phase === 'mentor') {
-    return (
-      <div className="phone-stage">
-        <div className="phone">
-          <MentorAsk />
-        </div>
-      </div>
-    )
-  }
-
   if (phase === 'summary') {
     return (
       <div className="phone-stage">
         <div className="phone">
           <LevelSummary
+            state={effectiveState}
+            displayName={displayName}
             levelTitle={`${levelInfo.kod} · ${levelInfo.baslik}`}
             earnedOutcomes={
               sessionOutcomes.length > 0
@@ -570,9 +612,9 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
                 : levelsData.kazanimlar.slice(0, 3).map((k) => k.tamAd)
             }
             stopCount={sessionStops}
-            showMentorAction={activeLevelId === 's1' && !forceOffline}
+            mentorApproved={effectiveState.mentorApproved}
+            onLogout={handleLogout}
             onToBadges={() => setPhase('badges')}
-            onToMentor={() => setPhase('mentor')}
             onBackToMap={() => setPhase('menu')}
           />
         </div>
@@ -584,7 +626,11 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
     return (
       <div className="phone-stage">
         <div className="phone">
-          <BadgesScreen state={state} onBack={() => setPhase('menu')} />
+          <BadgesScreen
+            state={effectiveState}
+            onLogout={handleLogout}
+            onBack={() => setPhase('menu')}
+          />
         </div>
       </div>
     )
@@ -599,10 +645,19 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
         <ScreenShell>
           <header className="topbar">
             <span className="wordmark">{uiText.brand}</span>
-            <span className="step-counter">
-              {levelInfo.kod} · {cardIdx}/{levelInfo.cards.length}
-            </span>
+            <div className="badge-stack">
+              <span className="step-counter">
+                {levelInfo.kod} · {cardIdx}/{levelInfo.cards.length}
+              </span>
+              {handleLogout && (
+                <button type="button" className="logout-btn" onClick={handleLogout}>
+                  <IconLogout size={14} />
+                  {uiText.auth.logoutButton}
+                </button>
+              )}
+            </div>
           </header>
+          {handleLogout && <JuniorSteps activeStep={2} />}
 
           <div className="scenario-head">
             <div>
@@ -709,7 +764,6 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
             </div>
           </div>
 
-          <VideoSlot />
           <p className="microcopy muted">{uiText.play.noTimerNote}</p>
           <Button variant="ghost" onClick={() => setPhase('menu')}>
             {uiText.play.backToMap}

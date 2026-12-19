@@ -115,6 +115,15 @@
   background: #070b14;
 }
 
+.showcase-stage { align-items: center; }
+.showcase-card { justify-content: center; gap: 20px; text-align: center; padding: 32px 24px; }
+.showcase-card h1 { margin: 0; }
+.showcase-card p { color: var(--muted, #667085); }
+.showcase-start { min-height: 56px; width: 100%; }
+.showcase-qr { display: grid; justify-items: center; gap: 8px; margin: 8px auto 0; padding: 12px; border-radius: 16px; background: #fff; color: #111827; font-size: 14px; }
+.showcase-qr img { display: block; width: 220px; height: 220px; image-rendering: pixelated; }
+.showcase-qr small { max-width: 100%; overflow-wrap: anywhere; color: #374151; }
+
 .phone {
   width: 390px;
   min-height: 844px;
@@ -736,7 +745,7 @@
 
 .fixed-stop {
   position: fixed;
-  bottom: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
@@ -812,28 +821,6 @@
   font-size: 12px;
   color: var(--muted);
   font-weight: 600;
-}
-
-.video-slot {
-  min-height: 68px;
-  display: grid;
-  place-items: center;
-  border: 1px dashed var(--line);
-  border-radius: 12px;
-  color: var(--muted);
-  margin: 4px 0 14px;
-  text-align: center;
-}
-
-.video-slot span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.video-slot small {
-  font-size: 11px;
 }
 
 .stop-toast {
@@ -1380,8 +1367,11 @@
     border-radius: 0;
   }
   .screen {
-    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: calc(120px + env(safe-area-inset-bottom));
   }
+  .phone, .phone-stage { min-height: 100dvh; }
+  .showcase-qr { display: none; }
 }
 
 button:focus-visible,
@@ -1411,4 +1401,271 @@ input:focus-visible,
   .rewind-tape {
     animation: none !important;
   }
+}
+
+/* Giriş sayfası & rol seçimi */
+.auth-step-intro {
+  padding-top: 12px;
+}
+
+.auth-role-stack {
+  margin-top: 8px;
+}
+
+.auth-role-card {
+  min-height: 92px;
+  width: 100%;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
+}
+
+.auth-role-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.auth-role-card-lg {
+  min-height: 104px;
+}
+
+.auth-role-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.auth-role-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.auth-role-card strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.auth-role-card small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 56px;
+  padding: 0 2px;
+  margin-bottom: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-back-link:hover {
+  color: var(--accent);
+}
+
+.auth-form-card {
+  margin-bottom: 12px;
+}
+
+.auth-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--danger);
+  background: #2a1418;
+  color: #ffb8b8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Header Çıkış Yap butonu */
+.logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 56px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Junior üst ilerleme noktaları */
+.junior-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: -6px 0 14px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.junior-step {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.junior-step-dot {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 10px;
+}
+
+.junior-step-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.junior-step.is-active {
+  color: var(--accent);
+}
+
+.junior-step.is-active .junior-step-dot {
+  border-color: var(--accent);
+  background: #f07b3f22;
+  color: var(--accent);
+}
+
+.junior-step.is-done {
+  color: var(--ok-text);
+}
+
+.junior-step.is-done .junior-step-dot {
+  border-color: var(--ok);
+  color: var(--ok-text);
+}
+
+.junior-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Rozet SVG ikon kutusu */
+.badge-icon-wrap {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  opacity: 0.65;
+  transition: border-color 0.25s ease-out, color 0.25s ease-out, box-shadow 0.25s ease-out;
+}
+
+.badge-icon-wrap.is-earned {
+  border-color: var(--accent);
+  color: var(--accent);
+  opacity: 1;
+  box-shadow: 0 0 18px #f07b3f44;
+}
+
+.badge-grid.is-compact {
+  margin-top: 8px;
+}
+
+/* Mentor paneli kartları */
+.mentor-junior-btn {
+  display: grid;
+  gap: 12px;
+}
+
+.mentor-detail-hero {
+  display: grid;
+  gap: 12px;
+}
+
+.mentor-detail-name {
+  font-size: 26px;
+  line-height: 1.1;
+  margin: 0 0 2px;
+}
+
+.mentor-section-intro {
+  margin: -4px 0 10px;
+}
+
+.mentor-junior-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.mentor-junior-head > div {
+  display: grid;
+  gap: 2px;
+}
+
+.mentor-junior-progress {
+  display: grid;
+  gap: 6px;
+}
+
+.mentor-junior-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mentor-junior-meta strong {
+  color: var(--accent);
+  font-size: 13px;
 }

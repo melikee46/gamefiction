@@ -1,6 +1,65 @@
 {
-  "brand": "USTA YOLU",
-  "draftLabel": "Taslak: Ford onaylı prosedürle doğrulanacak",
+  "brand": "OPSIA",
+  "draftLabel": "Taslak: Kurum onaylı prosedürle doğrulanacak",
+  "showcase": { "title": "Opsia’yı deneyimleyin", "body": "Güvenli karar pratiği için etkileşimli dijital simülasyon.", "start": "Başla", "phone": "Telefonunla okut", "open": "Canlı Dene" },
+  "auth": {
+    "eyebrow": "Giriş · Dijital simülasyon",
+    "welcomeTitle": "Güvenli karar pratiğine hoş geldin.",
+    "welcomeBody": "Başlamak için rolünü seç.",
+    "formBodyJunior": "Junior operatör bilgilerini girerek eğitim akışına devam et.",
+    "formBodyMentor": "Mentor bilgilerini girerek takip listesini aç.",
+    "rolePrompt": "Rol seçimi",
+    "backToRoles": "← Rol seçimine dön",
+    "juniorBadge": "Junior Operatör",
+    "mentorBadge": "Mentor",
+    "juniorCardTitle": "Junior Operatör Girişi",
+    "juniorCardDesc": "Hücre haritası, senaryolar ve rozetler.",
+    "mentorCardTitle": "Mentor Girişi",
+    "mentorCardDesc": "Junior takip listesi ve saha gözlemi onayı.",
+    "fullNameLabel": "Ad Soyad",
+    "fullNamePlaceholder": "Ad ve soyadını yaz",
+    "employeeCodeLabel": "Sicil No",
+    "employeeCodePlaceholder": "Sicil numaranı yaz",
+    "pinLabel": "PIN / Şifre",
+    "pinPlaceholder": "PIN / şifreni yaz",
+    "usernameLabel": "Kullanıcı adı / E-posta",
+    "usernamePlaceholder": "Kullanıcı adı veya e-posta",
+    "passwordLabel": "Şifre",
+    "passwordPlaceholder": "Şifreni yaz",
+    "submitButton": "Giriş Yap",
+    "logoutButton": "Çıkış Yap"
+  },
+  "mentorPanel": {
+    "eyebrow": "Mentor paneli",
+    "listTitle": "Junior listesi",
+    "listIntro": "Takip ettiğin junior operatörlerden birini seçerek detayları ve saha gözlemi durumunu görüntüle.",
+    "backToList": "← Junior listesine dön",
+    "statusLabels": {
+      "egitimde": "Eğitimde",
+      "bekliyor": "Saha gözlemi bekliyor",
+      "onaylandi": "Onaylandı"
+    },
+    "progressLabel": "İlerleme",
+    "modulesTitle": "Modüller (S1–S6)",
+    "modulesIntro": "Bu bölüm junior operatörün hangi modülleri tamamladığını gösterir.",
+    "moduleDone": "Tamamlandı",
+    "modulePending": "Bekliyor",
+    "badgesTitle": "Rozetler",
+    "badgesIntro": "Tamamlanan simülasyon rozetleri ve saha onayı durumu aşağıda yer alır.",
+    "competencyTitle": "Yetkinlik özeti",
+    "competencyIntro": "Öne çıkan temel güvenlik başlıklarının kısa özetini burada görebilirsin.",
+    "observationTitle": "Saha gözlemi",
+    "observationIntro": "Sahada gördüğün üç kontrolü işaretleyip tek adımda onayla.",
+    "checks": {
+      "kilit_takildi": "Kişisel kilit takıldı",
+      "sifir_enerji_dogrulandi": "Sıfır enerji doğrulandı",
+      "cikis_kontrolu_yapildi": "Çıkış kontrolü yapıldı"
+    },
+    "approveButton": "Saha gözlemini onayla",
+    "approvedNotice": "Saha gözlemi onaylandı. Durum junior ekranına yansır.",
+    "safetyNote": "Dijital başarı çalışma yetkisi değildir."
+  },
+  "juniorSteps": ["Harita", "Senaryo", "Özet", "Rozetler"],
   "connection": {
     "online": "Çevrimiçi",
     "offline": "Yerel mod (bağlantı yok, oyun çalışır)"
@@ -93,8 +152,10 @@
     "outcomesTitle": "Kazanılan adımlar",
     "stopCountLabel": "\"Dur ve sor\" kullanımı",
     "stopCountNote": "Her durma ve soru sorma kararı güvenli müdahale alışkanlığını güçlendirir.",
+    "mentorEvaluationLabel": "Mentor değerlendirmesi",
+    "mentorPending": "Bekliyor",
+    "mentorApproved": "Onaylandı",
     "toBadges": "Rozetleri gör",
-    "toMentor": "Mentor onayı iste",
     "toMap": "Hücre haritasına dön"
   },
   "badgesScreen": {
@@ -197,7 +258,7 @@
     "draftRatioLabel": "kart taslak",
     "approverLabel": "onaylayan",
     "lastUpdatedLabel": "Son değişiklik",
-    "safetyNote": "Dijital başarı çalışma yetkisi değildir. Sahada geçerli olan her zaman Ford onaylı prosedürdür.",
+    "safetyNote": "Dijital başarı çalışma yetkisi değildir. Sahada geçerli olan her zaman kurum onaylı prosedürdür.",
     "back": "Hücre haritası"
   }
 }

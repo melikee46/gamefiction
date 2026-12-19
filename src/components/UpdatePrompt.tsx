@@ -7,6 +7,8 @@ export function UpdatePrompt() {
   const [update, setUpdate] = useState<((reloadPage?: boolean) => Promise<void>) | null>(null)
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('vitrin') === '1' || window.self !== window.top) return
     try {
       const updateSW = registerSW({
         onNeedRefresh: () => setReady(true),

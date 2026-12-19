@@ -47,7 +47,6 @@ export function About() {
             <p className="muted microcopy" style={{ margin: 0 }}>
               {uiText.about.lastUpdatedLabel}: {contentVersion.sonDegisiklik}
             </p>
-            <small className="draft-label">{uiText.draftLabel}</small>
           </Card>
 
           <Card>

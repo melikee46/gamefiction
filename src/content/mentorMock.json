@@ -1,0 +1,68 @@
+[
+  {
+    "id": "jr-1042",
+    "ad": "Deniz Kaya",
+    "sicilNo": "JR-1042",
+    "ilerlemeYuzde": 68,
+    "varsayilanDurum": "bekliyor",
+    "sonModul": "S3 · Ramak kala",
+    "moduller": [
+      { "kod": "S1", "baslik": "Kilitle ve doğrula", "tamamlandi": true },
+      { "kod": "S2", "baslik": "Depolanmış enerji", "tamamlandi": true },
+      { "kod": "S3", "baslik": "Ramak kala", "tamamlandi": true },
+      { "kod": "S4", "baslik": "Pres atölyesi", "tamamlandi": false },
+      { "kod": "S5", "baslik": "Genel istasyon kontrolü", "tamamlandi": false },
+      { "kod": "S6", "baslik": "Saha gözlemi tekrarı", "tamamlandi": false }
+    ],
+    "rozetler": ["dijital", "depolanmis-enerji", "tekrar"],
+    "yetkinlikOzeti": [
+      { "etiket": "Kişisel kilit ve izolasyon", "durum": "Tamamlandı" },
+      { "etiket": "Sıfır enerji doğrulaması", "durum": "Tamamlandı" },
+      { "etiket": "Çıkış ve yetki devri", "durum": "Gözlem bekliyor" }
+    ]
+  },
+  {
+    "id": "jr-1088",
+    "ad": "Emre Demir",
+    "sicilNo": "JR-1088",
+    "ilerlemeYuzde": 42,
+    "varsayilanDurum": "egitimde",
+    "sonModul": "S2 · Depolanmış enerji",
+    "moduller": [
+      { "kod": "S1", "baslik": "Kilitle ve doğrula", "tamamlandi": true },
+      { "kod": "S2", "baslik": "Depolanmış enerji", "tamamlandi": false },
+      { "kod": "S3", "baslik": "Ramak kala", "tamamlandi": false },
+      { "kod": "S4", "baslik": "Pres atölyesi", "tamamlandi": false },
+      { "kod": "S5", "baslik": "Genel istasyon kontrolü", "tamamlandi": false },
+      { "kod": "S6", "baslik": "Saha gözlemi tekrarı", "tamamlandi": false }
+    ],
+    "rozetler": ["dijital"],
+    "yetkinlikOzeti": [
+      { "etiket": "Kişisel kilit ve izolasyon", "durum": "Tamamlandı" },
+      { "etiket": "Sıfır enerji doğrulaması", "durum": "Devam ediyor" },
+      { "etiket": "Çıkış ve yetki devri", "durum": "Başlanmadı" }
+    ]
+  },
+  {
+    "id": "jr-1104",
+    "ad": "Selin Aydın",
+    "sicilNo": "JR-1104",
+    "ilerlemeYuzde": 100,
+    "varsayilanDurum": "onaylandi",
+    "sonModul": "S6 · Saha gözlemi tekrarı",
+    "moduller": [
+      { "kod": "S1", "baslik": "Kilitle ve doğrula", "tamamlandi": true },
+      { "kod": "S2", "baslik": "Depolanmış enerji", "tamamlandi": true },
+      { "kod": "S3", "baslik": "Ramak kala", "tamamlandi": true },
+      { "kod": "S4", "baslik": "Pres atölyesi", "tamamlandi": true },
+      { "kod": "S5", "baslik": "Genel istasyon kontrolü", "tamamlandi": true },
+      { "kod": "S6", "baslik": "Saha gözlemi tekrarı", "tamamlandi": true }
+    ],
+    "rozetler": ["dijital", "depolanmis-enerji", "tekrar", "altin"],
+    "yetkinlikOzeti": [
+      { "etiket": "Kişisel kilit ve izolasyon", "durum": "Onaylandı" },
+      { "etiket": "Sıfır enerji doğrulaması", "durum": "Onaylandı" },
+      { "etiket": "Çıkış ve yetki devri", "durum": "Onaylandı" }
+    ]
+  }
+]

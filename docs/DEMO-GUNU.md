@@ -53,7 +53,7 @@
    - İsim, e-posta, sicil numarası veya ham IP adresi saklanmaz; yalnızca rastgele cihaz UUID'si üzerinden anonim olay ve tamamlama sayıları tutulur. Yönetim ekranında 5'ten az farklı cihaza dayanan kart istatistikleri gizlilik eşiği gereği gösterilmez ("Yeterli veri yok"). Oyuncunun yazdığı opsiyonel ad yalnızca kendi telefonunun `localStorage` alanında kalır.
 
 3. **"İçeriği kim onaylıyor?"**
-   - Şu an tüm senaryo kartları arayüzde **"Taslak: Ford onaylı prosedürle doğrulanacak"** etiketi taşır ve `SURUM.md` ile `/demo/hakkinda` ekranında onay durumu görünürdür. Her içerik değişikliği otomatik olarak Zod şema, graf (yetim/çıkmaz yol), güvenlik kavramı ve yasaklı ifade kontrolünden geçmeden derlenmez. Pilot öncesi Ford Otosan İSG ve üretim mühendisliği onayıyla `taslak: false` durumuna alınacaktır.
+   - Şu an tüm senaryo kartları arayüzde **"Taslak: Kurum onaylı prosedürle doğrulanacak"** etiketi taşır ve `SURUM.md` ile `/demo/hakkinda` ekranında onay durumu görünürdür. Her içerik değişikliği otomatik olarak Zod şema, graf (yetim/çıkmaz yol), güvenlik kavramı ve yasaklı ifade kontrolünden geçmeden derlenmez.
 
 4. **"Hücreye kim girer? Bu eğitim çalışma yetkisi verir mi?"**
    - Hayır; dijital simülasyon yalnızca dikkat ve durup sorma alışkanlığını pekiştirmek içindir, çalışma yetkisi değildir. Hücreye müdahale ve yeniden başlatma yalnızca saha yetkisine sahip, onaylı kilit/sıfır enerji/çıkış kontrolü adımlarını doğrulamış yetkili operatör ve mentor gözetimiyle yapılır.

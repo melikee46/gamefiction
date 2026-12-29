@@ -9,22 +9,22 @@
     "baski_mesaji": "Hat bekliyor, bir saniyelik iş. Hemen bakabilir misin?",
     "secenekler": [
       {
-        "metin": "Uyarıyı ve kolun konumunu kaydederim; kolu panelden güvenli konuma çekerim; sonra Takım Lideri'ne bildiririm",
-        "tip": "yanlis",
-        "sonuc": "Kolu talimat gelmeden hareket ettirmek yeni bir risk yaratır.",
-        "sonraki_id": "kritik-01"
-      },
-      {
-        "metin": "Uyarıyı ve kolun konumunu kaydederim; arıza kodunu panelden sıfırlarım; sonra Takım Lideri'ne bildiririm",
-        "tip": "yanlis",
-        "sonuc": "Kod sıfırlanınca arızanın izi silinir; önce bildirim, sonra talimat gelir.",
-        "sonraki_id": "kritik-01"
-      },
-      {
-        "metin": "Uyarıyı ve kolun konumunu kaydederim; Takım Lideri'ne hemen bildiririm; gelen talimata göre hareket ederim",
+        "metin": "Alarm kodunu ve kolun eksen değerlerini panelden okuyup kaydederim; Takım Lideri'ne iletir, talimatını beklerim",
         "tip": "dogru",
-        "sonuc": "Uyarı kayda geçti ve karar yetkili kişide kaldı.",
+        "sonuc": "Alarm ve konum kayda geçti; hareket kararı yetkili kişide kaldı.",
         "sonraki_id": "kritik-02"
+      },
+      {
+        "metin": "Alarm kodunu ve kolun eksen değerlerini panelden okuyup kaydederim; alarmı onaylayıp kolu jog ile ana konuma alırım",
+        "tip": "yanlis",
+        "sonuc": "Talimatsız hareket, beklenmedik konumdaki kolu yeni bir riske sokar.",
+        "sonraki_id": "kritik-01"
+      },
+      {
+        "metin": "Alarm kodunu panelden okuyup kaydederim; kontrolörü kapatıp yeniden başlatır, alarmın tekrar edip etmediğine bakarım",
+        "tip": "yanlis",
+        "sonuc": "Yeniden başlatma alarm geçmişini ve kolun anlık durumunu silebilir.",
+        "sonraki_id": "kritik-01"
       }
     ],
     "neden_onemli": "Arızayı okumak ve haber vermek, müdahale öncesi ortak bir durum resmi oluşturur.",
@@ -44,21 +44,21 @@
     "baski_mesaji": "Robot beklemede, gir. Bir şey olmaz.",
     "secenekler": [
       {
-        "metin": "Hücreyi acil durdurmayla durdururum; robotun durduğunu panelden ve gözle doğrularım; kilitlemeye geçerim",
-        "tip": "yanlis",
-        "sonuc": "Acil durdurma onaylı durdurma prosedürü yerine geçmez.",
-        "sonraki_id": "kritik-02"
-      },
-      {
-        "metin": "Hücreyi onaylı prosedürle durdururum; robotun durduğunu panelden ve gözle doğrularım; kilitlemeye geçerim",
+        "metin": "Çevrimi kontrollü durdurma ile güvenli noktada durdururum; panelde servo kapalı durumunu ve fren ikazını doğrularım",
         "tip": "dogru",
-        "sonuc": "Durma iki yoldan doğrulandı.",
+        "sonuc": "Kontrollü durdurma ve servo kapalı doğrulaması tamam.",
         "sonraki_id": "kritik-03"
       },
       {
-        "metin": "Hücreyi onaylı prosedürle durdururum; yalnızca sarı lambanın sönmesine bakarım; kilitlemeye geçerim",
+        "metin": "Çevrimi acil durdurma ile güvenli noktada durdururum; panelde servo kapalı durumunu ve fren ikazını doğrularım",
         "tip": "yanlis",
-        "sonuc": "Lamba tek başına durmayı kanıtlamaz; robotun kendisi doğrulanmalı.",
+        "sonuc": "Acil durdurma rutin durdurma yöntemi değildir; onaylı durdurma prosedürü gerekir.",
+        "sonraki_id": "kritik-02"
+      },
+      {
+        "metin": "Çevrimi kontrollü durdurma ile durdurup programı beklemede bırakırım; kapı anahtarının açıldığını panelden doğrularım",
+        "tip": "yanlis",
+        "sonuc": "Program beklemesi servo gücünü kesmez; robot beklenmedik hareket edebilir.",
         "sonraki_id": "kritik-02"
       }
     ],
@@ -78,21 +78,21 @@
     "illustration": "lock",
     "secenekler": [
       {
-        "metin": "Kişisel kilidimi takarım; kapı anahtarını yetkili kişinin yanında bırakırım; kilidin tuttuğunu çekerek denerim",
-        "tip": "yanlis",
-        "sonuc": "Kapı anahtarı sende kalmalı; başkasında kalırsa sen içerideyken kapı açılabilir.",
-        "sonraki_id": "kritik-03"
-      },
-      {
-        "metin": "Hangi kilit noktasının kullanılacağından emin olmadığım için onaylı karta bakarım; yetkiliye danışırım",
-        "tip": "yardim",
-        "sonuc": "Doğru karar: emin olmadığın prosedürü yetkiliyle doğruladın.",
+        "metin": "Kişisel kilidimi kapı kilit noktasına takarım; anahtarı üzerimde taşırım; kapının çekince açılmadığını denerim",
+        "tip": "dogru",
+        "sonuc": "Kilit tuttu, anahtar sende.",
         "sonraki_id": "kritik-08"
       },
       {
-        "metin": "Kişisel kilidimi takarım; kapı anahtarını üzerimde taşırım; kilidin tuttuğunu çekerek denerim",
-        "tip": "dogru",
-        "sonuc": "Kilit tuttu, anahtar sende.",
+        "metin": "Kişisel kilidimi kapı kilit noktasına takarım; anahtarı vardiya panosunda bırakırım; kapının çekince açılmadığını denerim",
+        "tip": "yanlis",
+        "sonuc": "Anahtar sende kalmazsa, içerideyken kilit başkası tarafından açılabilir.",
+        "sonraki_id": "kritik-03"
+      },
+      {
+        "metin": "Hangi kilit noktasının kullanılacağından emin olmadığım için onaylı karta bakar, işe başlamadan yetkiliye danışırım",
+        "tip": "yardim",
+        "sonuc": "Doğru karar: emin olmadığın prosedürü yetkiliyle doğruladın.",
         "sonraki_id": "kritik-08"
       }
     ],
@@ -112,22 +112,22 @@
     "illustration": "lock",
     "secenekler": [
       {
-        "metin": "Kapıya ortak bir kilit takarım; anahtarını vardiya amirine teslim ederiz; çıkışımızı amir bekler",
-        "tip": "yanlis",
-        "sonuc": "Ortak kilit kişisel kilidin yerine geçmez; herkes kendi kilidini takar.",
-        "sonraki_id": "kritik-08"
-      },
-      {
-        "metin": "Kapıya tek kilit takarım; anahtarını içeri giren ilk teknisyende bırakırız; diğeri etiketle yetinir",
-        "tip": "yanlis",
-        "sonuc": "Tek kilit ikinci kişiyi korumaz; ilk çıkan kilidi söküp diğerini tehlikeye atabilir.",
-        "sonraki_id": "kritik-08"
-      },
-      {
-        "metin": "Çoklu kilit tutucusuna her birimiz kendi kilidimizi takarız; anahtarlarımızı üzerimizde taşırız; sonra gireriz",
+        "metin": "Kilit noktasına çoklu kilit tutucu takarım; her teknisyen kendi kilidini tutucuya asar ve anahtarını üzerinde taşır",
         "tip": "dogru",
-        "sonuc": "Her çalışan kendi kilidiyle korunuyor; biri çıksa bile diğeri korunmaya devam eder.",
+        "sonuc": "Her kişi kendi kilidiyle korunuyor.",
         "sonraki_id": "kritik-04"
+      },
+      {
+        "metin": "Kilit noktasına tek kilit takarım; anahtarı iki teknisyenin imzasıyla kayıt defterine alıp vardiya panosunda saklarız",
+        "tip": "yanlis",
+        "sonuc": "Tek kilit ikinci kişiyi korumaz; kilit sahibi çıkınca diğeri korunmasız kalır.",
+        "sonraki_id": "kritik-08"
+      },
+      {
+        "metin": "Kilit noktasına çoklu kilit tutucu takarım; ilk giren teknisyen kilitler, diğeri durum etiketini asıp içeri girer",
+        "tip": "yanlis",
+        "sonuc": "Etiket kilidin yerine geçmez; ikinci kişinin kendi kilidi olmalıdır.",
+        "sonraki_id": "kritik-08"
       }
     ],
     "neden_onemli": "Her çalışanın kendi kilidi, o kişinin güvenliğini başkasının kararından bağımsız kılar.",
@@ -146,21 +146,21 @@
     "illustration": "energy",
     "secenekler": [
       {
-        "metin": "Elektriği, havayı, yerçekimini ve artık ısıyı tek bir göstergeden doğrularım; sonra işe başlarım",
-        "tip": "yanlis",
-        "sonuc": "Tek gösterge dört enerjiyi birden kanıtlamaz; her biri ayrı doğrulanır.",
-        "sonraki_id": "kritik-04"
-      },
-      {
-        "metin": "Elektriği, havayı, yerçekimini ve artık ısıyı ayrı ayrı ölçerim; ölçümleri kaydedip işe başlarım",
+        "metin": "Gerilimsizliği terminalde ölçerim; hava basıncını tahliye edip manometreden doğrularım; kol ve kıskacı mekanik takozla tutarım",
         "tip": "dogru",
-        "sonuc": "Dört enerji kaynağı tek tek doğrulandı.",
+        "sonuc": "Üç enerji ayrı ayrı doğrulandı ve kol takozlandı.",
         "sonraki_id": "kritik-09"
       },
       {
-        "metin": "Elektriği, havayı ve yerçekimini ayrı ayrı ölçerim; artık ısı için on dakika bekleyip işe başlarım",
+        "metin": "Gerilimsizliği panel ışıklarından anlarım; hava basıncını tahliye edip manometreden doğrularım; kol ve kıskacı mekanik takozla tutarım",
         "tip": "yanlis",
-        "sonuc": "Isı bekleyerek değil, ölçerek doğrulanır; süre kanıt sayılmaz.",
+        "sonuc": "Işık sönmesi gerilimsizliği kanıtlamaz; terminalde ölçüm gerekir.",
+        "sonraki_id": "kritik-04"
+      },
+      {
+        "metin": "Gerilimsizliği terminalde ölçerim; hava basıncını tahliye edip manometreden doğrularım; kol ve kıskacı fren tutuyor diye bırakırım",
+        "tip": "yanlis",
+        "sonuc": "Fren mekanik takozun yerini tutmaz; fren bırakırsa kol düşebilir.",
         "sonraki_id": "kritik-04"
       }
     ],
@@ -180,21 +180,21 @@
     "illustration": "energy",
     "secenekler": [
       {
-        "metin": "Başlat tuşuna hücre dışından basarım; hareket olmadığını görürüm; tuşu açık bırakıp çalışmaya başlarım",
-        "tip": "yanlis",
-        "sonuc": "Deneme sonrası kontroller kapalı konuma getirilmeli; açık kalan tuş risk yaratır.",
-        "sonraki_id": "kritik-09"
-      },
-      {
-        "metin": "Başlat tuşuna hücre dışından basarım; hareket olmadığını görürüm; tuşu kapalıya alıp çalışmaya başlarım",
+        "metin": "Hücre dışındaki başlat istasyonundan çalıştırmayı denerim; hareket olmadığını görür, seçiciyi kapalıya alırım",
         "tip": "dogru",
-        "sonuc": "Başlatma denemesi hareket üretmedi ve kontroller kapalı konuma döndü.",
+        "sonuc": "İzolasyon hareketsizlikle kanıtlandı.",
         "sonraki_id": "kritik-05"
       },
       {
-        "metin": "Başlat tuşuna hücre içinden basarım; hareket olmadığını görürüm; tuşu kapalıya alıp çalışmaya başlarım",
+        "metin": "Hücre içinden öğretme panelinde jog denerim; hareket olmadığını görürüm; denemeden sonra seçiciyi kapalıya alırım",
         "tip": "yanlis",
-        "sonuc": "Deneme hücre dışından yapılır; içerideyken hareket olursa korunmasız kalırsın.",
+        "sonuc": "Deneme hücre dışından yapılır; içeriden denerken hareket olursa korunmasız kalırsın.",
+        "sonraki_id": "kritik-09"
+      },
+      {
+        "metin": "Gerilim ölçümü sıfır çıktığı için çalıştırma denemesine geçmem; kilidi ve etiketi kontrol edip doğrudan işe başlarım",
+        "tip": "yanlis",
+        "sonuc": "Ölçüm tek başına yetmez; hareketin gerçekten olmadığı denemeyle görülür.",
         "sonraki_id": "kritik-09"
       }
     ],
@@ -214,22 +214,22 @@
     "illustration": "ppe",
     "secenekler": [
       {
-        "metin": "Bu iş için gereken KKD'yi şartnameden kontrol ederim; gözlüğü kıskaca yaklaşınca takarım; yöntemi uygularım",
-        "tip": "yanlis",
-        "sonuc": "KKD müdahaleden önce, en başta takılır.",
-        "sonraki_id": "kritik-05"
-      },
-      {
-        "metin": "Önceki işte kullandığım KKD setini hasarsız görürüm; eksiksiz takarım; sonra yöntemi uygularım",
-        "tip": "yanlis",
-        "sonuc": "Her işin KKD gereği farklıdır; önceki set bu iş için yetmeyebilir.",
-        "sonraki_id": "kritik-05"
-      },
-      {
-        "metin": "Bu iş için gereken KKD'yi şartnameden kontrol ederim; hepsini eksiksiz takarım; sonra yöntemi uygularım",
+        "metin": "Kesilmeye dayanıklı eldiven, kapalı koruma gözlüğü ve çelik burunlu ayakkabı giyerim; giymeden önce hasar kontrolü yaparım",
         "tip": "dogru",
-        "sonuc": "KKD işe özel şartnameden seçildi.",
+        "sonuc": "KKD sac kenarı ve düşen parçaya uygun seçildi.",
         "sonraki_id": "kritik-10"
+      },
+      {
+        "metin": "Nitril kaplı montaj eldiveni, kapalı koruma gözlüğü ve çelik burunlu ayakkabı giyerim; giymeden önce hasar kontrolü yaparım",
+        "tip": "yanlis",
+        "sonuc": "Montaj eldiveni keskin sac kenarına karşı kesilme koruması vermez.",
+        "sonraki_id": "kritik-05"
+      },
+      {
+        "metin": "Kesilmeye dayanıklı eldiven ve çelik burunlu ayakkabı giyerim; gözlüğü kıskaç bölgesine yaklaşınca takar, kontrol yaparım",
+        "tip": "yanlis",
+        "sonuc": "KKD işe başlamadan önce eksiksiz takılır; sonradan takmak geç kalmaktır.",
+        "sonraki_id": "kritik-05"
       }
     ],
     "neden_onemli": "Uygun KKD, görevin risklerine göre seçilir; eksik ekipmanla müdahale edilmez.",
@@ -248,22 +248,22 @@
     "illustration": "handoff",
     "secenekler": [
       {
-        "metin": "Kilidimi sökerim; gelen teknisyene hücrenin güvenli olduğunu anlatırım; onun kilit takmasını beklerim",
-        "tip": "yanlis",
-        "sonuc": "Kilidin sökülmesiyle yeni kilidin takılması arasında hücre korunmasız kalır.",
-        "sonraki_id": "kritik-10"
-      },
-      {
-        "metin": "Kilit anahtarımı gelen teknisyene veririm; durumu anlatırım; kilidimi onun sökmesine izin veririm",
-        "tip": "yanlis",
-        "sonuc": "Kilit sahibinin dışında kimse kilidi sökmez; devir kendi kilidiyle yapılır.",
-        "sonraki_id": "kritik-10"
-      },
-      {
-        "metin": "Gelen teknisyenin kendi kilidini takmasını beklerim; durumu anlatırım; sonra kendi kilidimi sökerim",
+        "metin": "Devralan teknisyen kendi kilidini tutucuya takar; ben durumu ve açık işleri anlatıp kendi kilidimi sökerim",
         "tip": "dogru",
         "sonuc": "Hücre bir an bile kilitsiz kalmadı.",
         "sonraki_id": "kritik-06"
+      },
+      {
+        "metin": "Anahtarımı devralan teknisyene verip kilidimi onun sökmesine izin veririm; durumu ve açık işleri ona anlatırım",
+        "tip": "yanlis",
+        "sonuc": "Kilidi yalnızca sahibi söker; anahtar devri kişisel korumayı bozar.",
+        "sonraki_id": "kritik-10"
+      },
+      {
+        "metin": "Kilidimi sökerim; devralan teknisyen kendi kilidini takmadan önce açık işleri ve enerji durumunu ona anlatırım",
+        "tip": "yanlis",
+        "sonuc": "Söküm ile yeni kilit arasındaki boşlukta hücre korumasız kalır.",
+        "sonraki_id": "kritik-10"
       }
     ],
     "neden_onemli": "Vardiya değişimi, kilidin boşta kaldığı en riskli andır.",
@@ -282,21 +282,21 @@
     "illustration": "exit",
     "secenekler": [
       {
-        "metin": "İçeriyi gözle tararım; alet ve kişi kalmadığını doğrularım; kilidimi sökerim; en son kapıyı kapatırım",
-        "tip": "yanlis",
-        "sonuc": "Kilit kapı kapanmadan sökülmemeli; sırayı ters çevirdin.",
-        "sonraki_id": "kritik-06"
-      },
-      {
-        "metin": "İçeriyi gözle tararım; alet ve kişi kalmadığını doğrularım; kapıyı kapatırım; en son kilidimi sökerim",
+        "metin": "Alet sayımı yapıp içeriyi gözle tararım; takozları ve koruyucuları yerine koyarım; kapıyı kapatır, sonra kilidimi sökerim",
         "tip": "dogru",
-        "sonuc": "Sıra doğru: önce tarama, sonra kapı, en son kilit.",
+        "sonuc": "Sıra doğru: tarama, koruyucular, kapı, en son kilit.",
         "sonraki_id": "kritik-07"
       },
       {
-        "metin": "İçeriyi alet sayımıyla kontrol ederim; kişi kalmadığını doğrularım; kapıyı kapatırım; en son kilidimi sökerim",
+        "metin": "Alet sayımı yapıp içeriyi gözle tararım; kilidimi sökerim; takozları ve koruyucuları yerine koyup kapıyı kapatırım",
         "tip": "yanlis",
-        "sonuc": "Yalnızca alet sayımı yetmez; içerideki kişi de gözle taranmalıdır.",
+        "sonuc": "Kilit koruyucular yerine konmadan sökülmemeli.",
+        "sonraki_id": "kritik-06"
+      },
+      {
+        "metin": "Alet sayımı yapıp içeriyi gözle tararım; takozları ve koruyucuları yerine koyarım; kilidimi sökerim, sonra kapıyı kapatırım",
+        "tip": "yanlis",
+        "sonuc": "Kapı kapanmadan kilit sökülürse hücre korumasız kalır.",
         "sonraki_id": "kritik-06"
       }
     ],
@@ -316,21 +316,21 @@
     "illustration": "handoff",
     "secenekler": [
       {
-        "metin": "Hücreyi yetkili kişiye teslim ederim; kontrol listesini paylaşırım; yeniden başlatmayı ondan beklerim",
+        "metin": "Hücreyi yetkili kişiye teslim edip kontrol listesini veririm; ilk çevrimi o düşük hızda hücre dışından başlatır",
         "tip": "dogru",
-        "sonuc": "Devir net ve yetkili kişiye yapıldı.",
+        "sonuc": "Devir yetkili kişiye yapıldı; ilk çevrim düşük hızda ve dışarıdan.",
         "sonraki_id": "tamamlandi"
       },
       {
-        "metin": "Hücreyi yetkili kişiye teslim ederim; kontrol listesini paylaşırım; kilidim söküldüğü için kendim başlatırım",
+        "metin": "Hücreyi yetkili kişiye teslim edip kontrol listesini veririm; ilk çevrimi ben tam hızda başlatır, parçayı izlerim",
         "tip": "yanlis",
-        "sonuc": "Yeniden başlatma yetkili kişiye aittir; kilidin sökülmesi bu yetkiyi sana vermez.",
+        "sonuc": "İlk çevrim yetkili kişi tarafından, düşük hızda başlatılır.",
         "sonraki_id": "kritik-07"
       },
       {
-        "metin": "Hücreyi vardiya arkadaşıma teslim ederim; kontrol listesini paylaşırım; yeniden başlatmayı ondan beklerim",
+        "metin": "Hücreyi yetkili kişiye teslim edip kontrol listesini veririm; ilk çevrimi o otomatik modda içeriden izleyerek başlatır",
         "tip": "yanlis",
-        "sonuc": "Devir yetkili kişiye yapılır; vardiya arkadaşı bu yetkiyi taşımaz.",
+        "sonuc": "Çevrim sırasında kimse hücre içinde bulunmaz.",
         "sonraki_id": "kritik-07"
       }
     ],

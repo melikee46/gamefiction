@@ -1,6 +1,6 @@
 {
   "brand": "OPSIA",
-  "draftLabel": "Taslak: Kurum onaylı prosedürle doğrulanacak",
+  "draftLabel": "Taslak: Kurum onaylı prosedürle doğrulanacaktır.",
   "showcase": { "title": "Opsia’yı deneyimleyin", "body": "Güvenli karar pratiği için etkileşimli dijital simülasyon.", "start": "Başla", "phone": "Telefonunla okut", "open": "Canlı Dene" },
   "auth": {
     "eyebrow": "Giriş · Dijital simülasyon",
@@ -66,7 +66,7 @@
   },
   "errorBoundary": {
     "eyebrow": "Güvenli dönüş",
-    "title": "Bir şey ters gitti. Baştan başla",
+    "title": "Bir şeyler ters gitti. Baştan başla.",
     "body": "İlerlemen korunmaya çalışıldı. Kaldığın yerden tekrar deneyebilir ya da temiz bir başlangıç yapabilirsin.",
     "retry": "Kaldığım yerden dene",
     "restart": "Baştan başla"
@@ -121,7 +121,7 @@
     "levelOpenBadge": "Açık",
     "levelLockedBadge": "Yakında",
     "generalLinkTitle": "Vardiya başı genel tarama",
-    "generalLinkDesc": "İstasyon tehlikelerini tarama ve kaynak noktası kontrolü.",
+    "generalLinkDesc": "İstasyondaki tehlikeleri tara ve kaynak noktalarını kontrol et.",
     "juryRestart": "Baştan başla"
   },
   "play": {
@@ -131,14 +131,14 @@
     "masterNoteLabel": "Usta notu",
     "noTimerNote": "Zamanlayıcı yok. Dikkatli karar vermek için alanın var.",
     "stopButton": "DUR",
-    "stopToast": "Dur ve sor: en güçlü karar.",
+    "stopToast": "Dur ve sor: en güçlü karar budur.",
     "rewindKicker": "Kırmızı adım",
     "rewindTitleLine1": "DUR,",
     "rewindTitleLine2": "bu güvenli değil.",
     "rewindHint": "Kararı geri sarıyoruz. Ceza yok, öğrenme var.",
     "resultHelpEyebrow": "Doğru karar",
     "resultOkEyebrow": "Kontrol tamam",
-    "resultHelpTitle": "Yardım istemek güçlüdür.",
+    "resultHelpTitle": "Yardım istemek bir güç göstergesidir.",
     "resultOkTitle": "Sakin ve doğru.",
     "leaderName": "Takım Lideri",
     "leaderNote": "Emin olmadığın yerde birlikte doğrularız. Sıradaki adıma geçebilirsin.",

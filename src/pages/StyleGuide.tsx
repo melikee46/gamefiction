@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { uiText } from '../content'
 import { Badge, Button, Card, ProgressBar, ScreenShell } from '../components/ui'
 
 export function StyleGuide() {
@@ -7,7 +8,7 @@ export function StyleGuide() {
       <div className="phone">
         <ScreenShell>
           <header className="topbar">
-            <span className="wordmark">USTA YOLU</span>
+            <span className="wordmark">{uiText.brand}</span>
             <Link className="back" to="/demo">
               ← Demo
             </Link>

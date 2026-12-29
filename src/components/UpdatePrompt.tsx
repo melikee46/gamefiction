@@ -13,11 +13,11 @@ export function UpdatePrompt() {
       const updateSW = registerSW({
         onNeedRefresh: () => setReady(true),
         onRegisteredSW: () => undefined,
-        onRegisterError: (error) => console.warn('[usta-yolu] sw kaydı atlandı', error),
+        onRegisterError: (error) => console.warn('[opsia] sw kaydı atlandı', error),
       })
       setUpdate(() => updateSW)
     } catch (error) {
-      console.warn('[usta-yolu] sw başlatılamadı', error)
+      console.warn('[opsia] sw başlatılamadı', error)
     }
   }, [])
 

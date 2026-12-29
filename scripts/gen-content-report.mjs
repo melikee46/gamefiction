@@ -62,7 +62,7 @@ const rows = items
   )
   .join('\n')
 
-const md = `# Usta Yolu — İçerik Sürüm Raporu
+const md = `# Opsia — İçerik Sürüm Raporu
 
 > Bu dosya \`scripts/gen-content-report.mjs\` ile otomatik üretilir.
 

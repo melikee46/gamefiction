@@ -1,4 +1,4 @@
-# Usta Yolu — İçerik Sürüm Raporu
+# Opsia — İçerik Sürüm Raporu
 
 > Bu dosya `scripts/gen-content-report.mjs` ile otomatik üretilir.
 

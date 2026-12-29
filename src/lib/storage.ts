@@ -101,7 +101,7 @@ export function readStored<T>(
     if (!result.success) throw new Error('geçersiz kayıt verisi')
     return result.data
   } catch (error) {
-    console.warn('[usta-yolu] bozuk kayıt sıfırlandı', error)
+    console.warn('[opsia] bozuk kayıt sıfırlandı', error)
     removeStorageValue(key)
     setStorageValue(BACKUP_KEY, raw)
     return fallback

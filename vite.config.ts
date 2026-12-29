@@ -15,8 +15,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Usta Yolu',
-        short_name: 'Usta Yolu',
+        name: 'Opsia',
+        short_name: 'Opsia',
         description: 'Robot hücresinde güvenli kararlar için dijital simülasyon',
         lang: 'tr',
         start_url: '/demo',

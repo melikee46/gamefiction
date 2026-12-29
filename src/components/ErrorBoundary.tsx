@@ -15,7 +15,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error('[usta-yolu] ekran hatası', error, info)
+    console.error('[opsia] ekran hatası', error, info)
   }
 
   render(): ReactNode {
@@ -92,9 +92,9 @@ export function installGlobalErrorHandlers(): void {
   if (globalHandlersInstalled || typeof window === 'undefined') return
   globalHandlersInstalled = true
   window.addEventListener('error', (event) => {
-    console.error('[usta-yolu] beklenmedik hata', event.error || event.message)
+    console.error('[opsia] beklenmedik hata', event.error || event.message)
   })
   window.addEventListener('unhandledrejection', (event) => {
-    console.error('[usta-yolu] yakalanmamış işlem hatası', event.reason)
+    console.error('[opsia] yakalanmamış işlem hatası', event.reason)
   })
 }

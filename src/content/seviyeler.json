@@ -111,21 +111,21 @@
           "illustration": "ppe",
           "secenekler": [
             {
-              "metin": "Gözlüğü alnımda taşır, tahliye başlarken gözüme indiririm",
+              "metin": "Kask ve eldiveni takar, gözlüğü kıskacın basıncını boşaltmaya başlarken takarım",
               "tip": "yanlis",
-              "sonuc": "Tahliye anında gözlük çoktan gözde olmalı; sonradan indirmek korumayı geciktirir.",
+              "sonuc": "Gözlük tahliye başlamadan önce gözde olmalıdır; basınç boşalırken partikül riski vardır.",
               "sonraki_id": "enerji-01"
             },
             {
-              "metin": "Kask, eldiven ve gözlüğü tam takar, gözlüğü göz hizasında kontrol ederim",
+              "metin": "Kask, eldiven ve gözlüğü tam takar, gözlüğün göz hizasında oturduğunu kontrol ederim",
               "tip": "dogru",
-              "sonuc": "KKD yerleşimi tamam. Gözlük göz hizasında güvende.",
+              "sonuc": "KKD yerleşimi tamam.",
               "sonraki_id": "enerji-02"
             },
             {
-              "metin": "Kask ve eldiveni takar, gözlüğü basınç göstergesini kontrol edince takarım",
+              "metin": "Kask ve gözlüğü takar, eldivenleri tahliye vanasına dokunmadan hemen önce giyerim",
               "tip": "yanlis",
-              "sonuc": "Basınç göstergesine bakarken de partikül riski vardır; gözlük işe başlamadan önce takılır.",
+              "sonuc": "Eldiven de işe başlamadan önce takılı olmalıdır; son ana bırakılmaz.",
               "sonraki_id": "enerji-01"
             }
           ],
@@ -146,21 +146,21 @@
           "baski_mesaji": "Ana şalter zaten kapalı, kıskaç açılmaz. Sacı hemen çek.",
           "secenekler": [
             {
-              "metin": "Hava vanasını kapatır, hat boşalana kadar beklerim; manometreyi ayrıca kontrol etmem",
+              "metin": "Vanayı kapatır, hat boşalana kadar bekler, kıskaç açılırsa basıncı sıfır sayarım",
               "tip": "yanlis",
-              "sonuc": "Vana kapanınca kıskaçtaki basınç boşalmış olmaz; manometre sıfırı göstermeden ilerlenmez.",
+              "sonuc": "Kıskacın açılması kalan basıncın bittiğini kanıtlamaz; manometre sıfırı göstermelidir.",
               "sonraki_id": "enerji-02"
             },
             {
-              "metin": "Vanayı kapatır, kıskacı elle aralayarak kalan basıncı boşaltırım",
+              "metin": "Vanayı kapatır, kıskacı elle aralayarak kalan basıncı boşaltır, manometreye sonra bakarım",
               "tip": "yanlis",
-              "sonuc": "Elle aralamak kontrolsüz hareket yaratır; kalan basınç kıskacı aniden kapatabilir.",
+              "sonuc": "Elle aralamak kontrolsüz harekete yol açar; boşaltma tahliye hattından yapılır.",
               "sonraki_id": "enerji-02"
             },
             {
               "metin": "Vanayı kapatır, tahliye hattından basıncı boşaltır, manometrenin sıfırı gösterdiğini doğrularım",
               "tip": "dogru",
-              "sonuc": "Tahliye tamamlandı; manometre sıfırı gösteriyor.",
+              "sonuc": "Basınç boşaldı ve manometre sıfırı gösteriyor.",
               "sonraki_id": "enerji-03"
             }
           ],
@@ -180,15 +180,15 @@
           "illustration": "lock",
           "secenekler": [
             {
-              "metin": "Pimin tuttuğunu elle sınar, sağlam görünce altına girerim",
+              "metin": "Pnömatik pimin tuttuğunu görünce parçanın altına girer, destek takozunu yanıma alırım",
               "tip": "yanlis",
-              "sonuc": "Pnömatik pimin tutuşu basınç olmadan güvenilir değildir; el ile sınamak da seni düşme hattına sokar.",
+              "sonuc": "Pnömatik pim mekanik destek yerine geçmez; takoz altına girmeden önce yerleştirilir.",
               "sonraki_id": "enerji-03"
             },
             {
-              "metin": "Mekanik destek takozunu veya askı kilidini yerleştirmeden altına girmem",
+              "metin": "Mekanik destek takozunu veya askı kilidini yerleştirir, sonra parçanın altına girerim",
               "tip": "dogru",
-              "sonuc": "Mekanik destek sağlandı; parça düşme riski kontrol altında.",
+              "sonuc": "Mekanik destek sağlandı.",
               "sonraki_id": "enerji-04"
             },
             {
@@ -214,21 +214,21 @@
           "illustration": "lock",
           "secenekler": [
             {
-              "metin": "Kilidimi vana koluna takar, etiketlemeyi işi bitirince yaparım",
+              "metin": "Vana koluna etiketimi asar, kilidi vardiya amirinin takmasına izin veririm",
               "tip": "yanlis",
-              "sonuc": "Kilit ile etiket birlikte ve işe başlamadan önce uygulanır; sonradan etiketlemek bilgiyi geciktirir.",
+              "sonuc": "Her çalışan kendi kişisel kilidini kendisi takar; başkasının kilidi seni korumaz.",
               "sonraki_id": "enerji-04"
             },
             {
-              "metin": "Vana koluna etiket asar, kilidi Takım Lideri'nin takmasını beklerim",
+              "metin": "Vana koluna kilidimi takar, etiketlemeyi işi bitirince yaparım",
               "tip": "yanlis",
-              "sonuc": "Her çalışan kendi kilidini kendisi takar; başkasının kilidi seni korumaz.",
+              "sonuc": "Kilit ve etiket birlikte, işe başlamadan önce uygulanır.",
               "sonraki_id": "enerji-04"
             },
             {
-              "metin": "Vana koluna kişisel kilidimi takar ve etiketlerim",
+              "metin": "Vana koluna kişisel kilidimi takar ve etiketlerim, sonra kapalı konumu doğrularım",
               "tip": "dogru",
-              "sonuc": "İkinci enerji kaynağı da kişisel kilitle koruma altında.",
+              "sonuc": "Kilit, etiket ve doğrulama tamam.",
               "sonraki_id": "enerji-05"
             }
           ],
@@ -248,21 +248,21 @@
           "illustration": "handoff",
           "secenekler": [
             {
-              "metin": "Önce kilidimi söker, ardından kapıyı kapatır ve içeriyi son kez kontrol ederim",
+              "metin": "İçeriyi tarar, kilidimi sökerim, kapıyı kapatır ve yeniden başlatmayı yetkiliye devrederim",
               "tip": "yanlis",
-              "sonuc": "Kilit, çıkış kontrolü bitmeden sökülmez.",
+              "sonuc": "Kilit, kapı kapatılmadan önce sökülmez.",
               "sonraki_id": "enerji-05"
             },
             {
-              "metin": "Kapıyı kapatır, kilidimi sökerim, yeniden başlatmayı yetkiliye devrederim",
+              "metin": "İçeriyi tarar, kapıyı kapatır, kilidimi sökerim ve yeniden başlatmayı yetkiliye devrederim",
               "tip": "dogru",
-              "sonuc": "Depolanmış enerji senaryosu dikkatli adımlarla tamamlandı.",
+              "sonuc": "Çıkış sırası ve yetki devri doğru.",
               "sonraki_id": "tamamlandi"
             },
             {
-              "metin": "Kapıyı kapatır, kilidimi sökerim, yeniden başlatmayı kendim yaparım",
+              "metin": "İçeriyi tarar, kapıyı kapatır, kilidimi sökerim ve yeniden başlatmayı kendim yaparım",
               "tip": "yanlis",
-              "sonuc": "Yeniden başlatma, yetkili kişiye devredilmelidir.",
+              "sonuc": "Yeniden başlatma yetkili kişiye devredilir.",
               "sonraki_id": "enerji-05"
             }
           ],
@@ -300,19 +300,19 @@
               "illustration": "alarm",
               "secenekler": [
                 {
-                  "metin": "Operatöre haber verir, ışık perdesi devredeyken sensörü silmek için girerim",
-                  "tip": "yanlis",
-                  "sonuc": "Işık perdesi bir durdurma anahtarı değil, koruma sınırıdır; hücre onaylı yöntemle durdurulmadan girilmez.",
-                  "sonraki_id": "tekrar-a-01"
-                },
-                {
-                  "metin": "Işık perdesini panelden devre dışı bırakır, sensörü silerim",
+                  "metin": "Operatöre haber verir, ışık perdesini panelden devre dışı bırakır, sonra sensöre yaklaşırım",
                   "tip": "yanlis",
                   "sonuc": "Koruma cihazı devre dışı bırakılarak çalışılmaz; hücre onaylı yöntemle durdurulur.",
                   "sonraki_id": "tekrar-a-01"
                 },
                 {
-                  "metin": "Operatöre haber verir, hücreyi onaylı yöntemle durdururum",
+                  "metin": "Operatöre haber verir, ışık perdesinin altından eğilip sensöre uzanır ve silerim",
+                  "tip": "yanlis",
+                  "sonuc": "Işık perdesi bir koruma sınırıdır; durdurma yöntemi yerine geçmez.",
+                  "sonraki_id": "tekrar-a-01"
+                },
+                {
+                  "metin": "Operatöre haber verir, hücreyi onaylı yöntemle durdurur, sonra sensöre yaklaşırım",
                   "tip": "dogru",
                   "sonuc": "İletişim kuruldu ve hücre güvenli duruma alındı.",
                   "sonraki_id": "tekrar-a-02"
@@ -334,21 +334,21 @@
               "illustration": "lock",
               "secenekler": [
                 {
-                  "metin": "Kapıya uyarı levhası asar, anahtarı yanıma alırım",
+                  "metin": "Kişisel kilidimi takar, kapı anahtarını kapının yanındaki panoya asarım",
                   "tip": "yanlis",
-                  "sonuc": "Uyarı levhası fiziksel engel değildir; kişisel kilit takılmadan girilmez.",
+                  "sonuc": "Anahtar başkasının erişebileceği yerde kalmamalı; sende kalmalı.",
                   "sonraki_id": "tekrar-a-02"
                 },
                 {
-                  "metin": "Kişisel kilidimi takar, kapı anahtarını yanıma alırım",
+                  "metin": "Kişisel kilidimi takar, kapı anahtarını üzerimde taşırım",
                   "tip": "dogru",
-                  "sonuc": "İçerideyken dışarıdan sıfırlama ihtimali fiziksel olarak engellendi.",
+                  "sonuc": "İçerideyken dışarıdan sıfırlama engellendi.",
                   "sonraki_id": "tekrar-a-03"
                 },
                 {
-                  "metin": "Kapı anahtarını kapıda bırakır, kilidimi panele takarım",
+                  "metin": "Kapıya uyarı levhası asar, kişisel kilidimi iş bitince takarım",
                   "tip": "yanlis",
-                  "sonuc": "Anahtar kapıda kalırsa başka biri kapıyı kapatıp sıfırlayabilir; anahtar sende kalmalı.",
+                  "sonuc": "Levha fiziksel engel değildir; kilit içeri girmeden önce takılır.",
                   "sonraki_id": "tekrar-a-02"
                 }
               ],
@@ -368,22 +368,22 @@
               "illustration": "exit",
               "secenekler": [
                 {
-                  "metin": "Alanı tarar, kapıyı kapatır, sıfırlamayı kendim yaparım",
+                  "metin": "Alanı tarar, kilidimi sökerim, kapıyı kapatır ve sıfırlamayı yetkiliye devrederim",
                   "tip": "yanlis",
-                  "sonuc": "Sıfırlama, yetkili kişiye devredilmeden yapılmaz.",
+                  "sonuc": "Kilit, kapı kapatılmadan önce sökülmez.",
                   "sonraki_id": "tekrar-a-03"
                 },
                 {
-                  "metin": "Kapıyı kapatır, kilidimi sökerim ve hattaki arkadaşıma sıfırlamasını söylerim",
-                  "tip": "yanlis",
-                  "sonuc": "Sıfırlama, çıkış kontrolü ve yetkili devri olmadan yapılmaz.",
-                  "sonraki_id": "tekrar-a-03"
-                },
-                {
-                  "metin": "Alanı tarar, kapıyı kapatır, kilidimi sökerim, sıfırlamayı yetkiliye devrederim",
+                  "metin": "Alanı tarar, kapıyı kapatır, kilidimi sökerim ve sıfırlamayı yetkiliye devrederim",
                   "tip": "dogru",
                   "sonuc": "Tekrar senaryosu güvenli biçimde tamamlandı.",
                   "sonraki_id": "tamamlandi"
+                },
+                {
+                  "metin": "Alanı tarar, kapıyı kapatır, kilidimi sökerim ve sıfırlamayı kendim yaparım",
+                  "tip": "yanlis",
+                  "sonuc": "Sıfırlama yetkili kişiye devredilir.",
+                  "sonraki_id": "tekrar-a-03"
                 }
               ],
               "neden_onemli": "Her çıkışta görsel tarama yapmak unutulan malzeme veya kişi riskini ortadan kaldırır.",
@@ -409,21 +409,21 @@
               "illustration": "ppe",
               "secenekler": [
                 {
-                  "metin": "Kıvılcım olmadığı için ucu kalın eldivenle hemen söker, değiştiririm",
+                  "metin": "Kalın eldiven takar, ucu basınçlı havayla soğutur ve hemen sökerim",
                   "tip": "yanlis",
-                  "sonuc": "Eldiven ısıya karşı sınırlı korur; soğuma doğrulanmadan sıcak uca dokunulmaz.",
+                  "sonuc": "Hızlı soğutma sıcaklığın düştüğünü doğrulamaz; soğuma ölçülmeden dokunulmaz.",
                   "sonraki_id": "tekrar-b-01"
                 },
                 {
-                  "metin": "Isıya dayanıklı eldiven ve gözlük takar, soğumayı doğrulayana kadar beklerim",
+                  "metin": "Isıya dayanıklı eldiven ve gözlük takar, ucun soğuduğunu doğrulayıp sonra sökerim",
                   "tip": "dogru",
-                  "sonuc": "Uygun KKD ve soğuma kontrolü ile güvenli adım attın.",
+                  "sonuc": "Uygun KKD ve soğuma doğrulaması.",
                   "sonraki_id": "tekrar-b-02"
                 },
                 {
-                  "metin": "Ucu basınçlı havayla soğutur, eldivenle sökerim",
+                  "metin": "Isıya dayanıklı eldiven takar, ucun renginden soğuduğuna karar verip sökerim",
                   "tip": "yanlis",
-                  "sonuc": "Soğutma sonrası da sıcaklık doğrulanmalıdır; hava ile hızlı soğutma yanık riskini ortadan kaldırmaz.",
+                  "sonuc": "Renk sıcaklık göstergesi değildir; soğuma doğrulanmalıdır.",
                   "sonraki_id": "tekrar-b-01"
                 }
               ],
@@ -443,21 +443,21 @@
               "illustration": "energy",
               "secenekler": [
                 {
-                  "metin": "Elektrik şalterinin kilitli olduğunu doğrular, diğer kaynakları sıfır sayarım",
+                  "metin": "Elektrik ve hava kilidini doğrular, yerçekimi ile ısıyı sıfır sayarım",
                   "tip": "yanlis",
-                  "sonuc": "Tek kaynağı doğrulamak diğer enerjileri sıfırlamaz; hava, yerçekimi ve ısı ayrıca doğrulanır.",
+                  "sonuc": "Yerçekimi ve ısı da ayrı enerji kaynaklarıdır; doğrulanması gerekir.",
                   "sonraki_id": "tekrar-b-02"
                 },
                 {
-                  "metin": "Elektrik ve hava vanasını doğrular, ucu soğumuş sayarım",
+                  "metin": "Elektriği, havayı ve ısıyı doğrular, yerçekimi için parçanın hareketsiz durmasına bakarım",
                   "tip": "yanlis",
-                  "sonuc": "Isı da ayrı bir enerji kaynağıdır ve doğrulanmalıdır.",
+                  "sonuc": "Parçanın durması yerçekimi riskini bitirmez; mekanik destek gerekir.",
                   "sonraki_id": "tekrar-b-02"
                 },
                 {
-                  "metin": "Elektrik, hava, yerçekimi ve ısıyı tek tek doğrularım",
+                  "metin": "Elektriği, havayı, yerçekimini ve ısıyı tek tek doğrularım",
                   "tip": "dogru",
-                  "sonuc": "Tüm enerji kaynakları sıfırlandı ve doğrulandı.",
+                  "sonuc": "Tüm kaynaklar doğrulandı.",
                   "sonraki_id": "tekrar-b-03"
                 }
               ],
@@ -477,22 +477,22 @@
               "illustration": "handoff",
               "secenekler": [
                 {
-                  "metin": "Gözlemi vardiya sonunda anlatmak üzere not alır, üretime hemen başlarım",
+                  "metin": "Çıkış kontrolünü yapar, sıcak uç gözlemini vardiya sonunda yazılı not ederim",
                   "tip": "yanlis",
-                  "sonuc": "Uyarı ve devir vardiya sonuna bırakılmaz; sıradaki kişi hemen bilmelidir.",
+                  "sonuc": "Gözlem sıradaki kişiye hemen aktarılmalı; vardiya sonuna bırakılmaz.",
                   "sonraki_id": "tekrar-b-03"
                 },
                 {
-                  "metin": "Çıkış kontrolünü yapar, sıcak yüzey gözlemini Takım Lideri'ne aktarırım",
+                  "metin": "Çıkış kontrolünü yapar, sıcak uç gözlemini yalnızca kendi defterime yazarım",
+                  "tip": "yanlis",
+                  "sonuc": "Paylaşılmayan gözlem ekibi aynı riske açık bırakır.",
+                  "sonraki_id": "tekrar-b-03"
+                },
+                {
+                  "metin": "Çıkış kontrolünü yapar, sıcak uç gözlemini Takım Lideri'ne aktarırım",
                   "tip": "dogru",
-                  "sonuc": "Bilgi paylaşımı ile tekrar senaryosu tamamlandı.",
+                  "sonuc": "Bilgi paylaşıldı, tekrar senaryosu tamamlandı.",
                   "sonraki_id": "tamamlandi"
-                },
-                {
-                  "metin": "Çıkış kontrolünü yapar, sıcak uç gözlemini yalnızca kendime not alırım",
-                  "tip": "yanlis",
-                  "sonuc": "Ramak kala bilgisi paylaşılmadığında ekip aynı riske tekrar açık kalır.",
-                  "sonraki_id": "tekrar-b-03"
                 }
               ],
               "neden_onemli": "Anonim ramak kala paylaşımı ekibin aynı noktaya dikkat etmesini sağlar.",

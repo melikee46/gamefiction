@@ -66,7 +66,7 @@
   },
   "errorBoundary": {
     "eyebrow": "Güvenli dönüş",
-    "title": "Bir şeyler ters gitti. Baştan başla.",
+    "title": "Bir şey ters gitti. Baştan başla",
     "body": "İlerlemen korunmaya çalışıldı. Kaldığın yerden tekrar deneyebilir ya da temiz bir başlangıç yapabilirsin.",
     "retry": "Kaldığım yerden dene",
     "restart": "Baştan başla"

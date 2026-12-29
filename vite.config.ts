@@ -21,8 +21,8 @@ export default defineConfig({
         lang: 'tr',
         start_url: '/demo',
         scope: '/',
-        theme_color: '#14213D',
-        background_color: '#F5F3EE',
+        theme_color: '#071522',
+        background_color: '#071522',
         display: 'standalone',
         icons: [
           {

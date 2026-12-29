@@ -3,18 +3,19 @@
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Koyu endüstriyel blueprint paleti */
-  --bg: #0c1220;
-  --surface: #131c2e;
-  --surface-2: #1c2840;
-  --line: #2a3a58;
-  --text: #edf2f7;
-  --muted: #9aa8c2;
-  --accent: #f07b3f;
-  --accent-ink: #0c1220;
+  /* Koyu endüstriyel blueprint paleti (Ink Black / Dark Wine / Blushed Brick) */
+  --bg: #071522;
+  --surface: #0d1f30;
+  --surface-2: #142a3f;
+  --line: #233b52;
+  --text: #f1f5f9;
+  --muted: #9ab0c4;
+  --accent: #c75450;
+  --accent-deep: #7c2a27;
+  --accent-ink: #ffffff;
   --ok: #38a169;
   --ok-text: #7ae2a8;
-  --danger: #c93b3b;
+  --danger: #7c2a27;
 
   /* Geriye dönük uyumlu eşlemeler */
   --navy: var(--bg);

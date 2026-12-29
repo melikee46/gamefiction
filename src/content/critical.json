@@ -1,9 +1,344 @@
 [
-  {"id":"kritik-01","kazanim_id":"ariza-bildirim","tur":"kontrol","baslik":"Arızayı oku, durumu herkese göster.","durum":"Hücre durdu. Panelde bir uyarı var; robot kolu beklenmedik bir konumda.","illustration":"alarm","baski_mesaji":"Hat bekliyor, bir saniyelik iş. Hemen bakabilir misin?","secenekler":[{"metin":"Uyarıyı ve kolun konumunu kaydeder, hücreye girmeden arıza kodunu panelden sıfırlar, sonra bildiririm","tip":"yanlis","sonuc":"Önce bildirim yapılır; kodu sıfırlamak arızanın izini siler ve ekibin durumu görmesini engeller.","sonraki_id":"kritik-01"},{"metin":"Uyarıyı ve kolun konumunu kaydeder, hücreye girmeden Takım Lideri'ne bildirir, talimatını beklerim","tip":"dogru","sonuc":"Durumu kaydedip paylaştın ve yardım zincirini başlattın.","sonraki_id":"kritik-02"},{"metin":"Uyarıyı ve kolun konumunu kaydeder, Takım Lideri'ne bildirir, talimat gelmeden kolu panelden geri çekerim","tip":"yanlis","sonuc":"Talimat gelmeden kolu hareket ettirmek, nedeni bilinmeyen arızada yeni risk yaratır.","sonraki_id":"kritik-01"}],"neden_onemli":"Arızayı okumak ve haber vermek, müdahale öncesi ortak bir durum resmi oluşturur.","durma_kosulu":"Arıza anlaşılmadan ve Takım Lideri'ne haber verilmeden ilerlenmez.","usta_notu":"İlk iş, işi hızlandırmak değil durumu netleştirmektir.","taslak":true,"surum":"v0.1","onaylayan":"bekliyor"},
-  {"id":"kritik-02","kazanim_id":"guvenli-durdurma","tur":"eylem","baslik":"Hücreyi onaylı yöntemle durdur.","durum":"Robot beklemede görünüyor. Durum lambası sarı yanıyor; hücreye giriş için onaylı durdurma yöntemi gerekli.","illustration":"stop","baski_mesaji":"Robot beklemede, gir. Bir şey olmaz.","secenekler":[{"metin":"Hücreyi onaylı durdurma prosedürüyle durdurur, durum lambasının söndüğünü görünce kilitleme adımına geçerim","tip":"yanlis","sonuc":"Lamba durumu enerji izolasyonunu kanıtlamaz; durduğu ayrıca doğrulanır.","sonraki_id":"kritik-02"},{"metin":"Hücreyi acil durdurmayla durdurur, durduğunu doğrular, giriş öncesi kilitleme adımına geçerim","tip":"yanlis","sonuc":"Acil durdurma onaylı durdurma prosedürünün yerine geçmez.","sonraki_id":"kritik-02"},{"metin":"Hücreyi onaylı durdurma prosedürüyle durdurur, durduğunu doğrular, giriş öncesi kilitleme adımına geçerim","tip":"dogru","sonuc":"Hücreyi onaylı yöntemle durdurup doğruladın.","sonraki_id":"kritik-03"}],"neden_onemli":"Bekleme modu ile enerji izolasyonu aynı şey değildir.","durma_kosulu":"Onaylı durdurma gerçekleşmeden hücreye girilmez.","usta_notu":"Gördüğün ekran değil, doğruladığın güvenli durum önemlidir.","taslak":true,"surum":"v0.1","onaylayan":"bekliyor"},
-  {"id":"kritik-03","kazanim_id":"kilit","tur":"kontrol","baslik":"Kişisel kilidini ve kapı anahtarını kullan.","durum":"Hücre durduruldu. Girmeden önce kendi kilidini ve kapı anahtarını kullanman gerekiyor.","illustration":"lock","secenekler":[{"metin":"Kişisel kilidimi takar, kapı anahtarını yetkili kişinin yanında bırakır, kilidin tuttuğunu çekerek denerim","tip":"yanlis","sonuc":"Kapı anahtarı sende kalmalı; başkasında kalırsa sen içerideyken kapı açılabilir.","sonraki_id":"kritik-03"},{"metin":"Kişisel kilidimi takar, kapı anahtarını üzerimde taşır, kilidin tuttuğunu çekerek denerim","tip":"dogru","sonuc":"Kilit tuttu, anahtar sende.","sonraki_id":"kritik-04"},{"metin":"Hangi kilit noktasının kullanılacağından emin değilim, onaylı karta bakıp yetkiliye danışırım","tip":"yardim","sonuc":"Doğru karar: emin olmadığın prosedürü yetkiliyle doğruladın.","sonraki_id":"kritik-04"}],"neden_onemli":"Kişisel kilit, kendi güvenlik sınırını görünür ve kontrol edilebilir yapar.","durma_kosulu":"Kilit veya kapı anahtarı doğrulanmadan hücreye girilmez.","usta_notu":"Emin değilsen dur; onaylı kartı açıp yetkiliye sor.","taslak":true,"surum":"v0.1","onaylayan":"bekliyor"},
-  {"id":"kritik-04","kazanim_id":"sifir-enerji","tur":"kontrol","baslik":"Sıfır enerjiyi kontrol et.","durum":"Ana şalter kapalı ve panel ışıkları söndü. Robot kolu ile kıskaç hâlâ yerinde duruyor.","illustration":"energy","secenekler":[{"metin":"Elektriği, havayı ve yerçekimini ayrı ayrı doğrulayıp artık ısıyı sıfır sayarak işe başlarım","tip":"yanlis","sonuc":"Artık ısı da ayrı bir enerji kaynağıdır; doğrulanması gerekir.","sonraki_id":"kritik-04"},{"metin":"Elektriği, havayı, yerçekimini ve artık ısıyı tek bir göstergeden doğrulayıp işe başlarım","tip":"yanlis","sonuc":"Tek gösterge dört kaynağı birden doğrulamaz; her kaynak ayrı doğrulanır.","sonraki_id":"kritik-04"},{"metin":"Elektriği, havayı, yerçekimini ve artık ısıyı ayrı ayrı doğrulayıp sonra işe başlarım","tip":"dogru","sonuc":"Tüm enerji kaynaklarını tek tek doğruladın.","sonraki_id":"kritik-05"}],"neden_onemli":"Depolanmış enerji, ana güç kapalı görünürken de hareket veya basınç yaratabilir.","durma_kosulu":"Dört enerji kaynağı da kontrol edilmeden müdahaleye başlanmaz.","usta_notu":"Kıskaçtaki basınç görünmez olabilir; görünmeyeni de sor.","taslak":true,"surum":"v0.1","onaylayan":"bekliyor"},
-  {"id":"kritik-05","kazanim_id":"kkd","tur":"eylem","baslik":"Uygun KKD ile arızayı gider.","durum":"Enerji kontrolü tamam. Kıskaçtaki parçaya müdahale etmeden önce son hazırlığı yapıyorsun.","illustration":"ppe","secenekler":[{"metin":"Önceki işte kullandığım KKD setini hasarsız bulunca takıp yöntemi uygularım","tip":"yanlis","sonuc":"KKD işin riskine göre seçilir; önceki işin seti bu iş için yeterli olmayabilir.","sonraki_id":"kritik-05"},{"metin":"Bu iş için gereken KKD'yi şartnameden kontrol eder, eksiksiz takıp yöntemi uygularım","tip":"dogru","sonuc":"KKD'n bu işe uygun ve eksiksiz.","sonraki_id":"kritik-06"},{"metin":"Bu iş için gereken KKD'yi şartnameden kontrol eder, gözlüğü kıskaca yaklaşmadan önce takarım","tip":"yanlis","sonuc":"Gözlük işe başlamadan önce gözde olmalıdır; yaklaşırken takmak geç kalmaktır.","sonraki_id":"kritik-05"}],"neden_onemli":"Uygun KKD, görevin risklerine göre seçilir; eksik ekipmanla müdahale edilmez.","durma_kosulu":"KKD ve onaylı yöntem doğrulanmadan arızaya dokunulmaz.","usta_notu":"KKD bir kostüm değil; işe başlamadan önce yapılan sakin bir kontrol.","taslak":true,"surum":"v0.1","onaylayan":"bekliyor"},
-  {"id":"kritik-06","kazanim_id":"cikis-kontrolu","tur":"kontrol","baslik":"Çıkış kontrolünü tamamla.","durum":"Arıza giderildi. Hücreyi yeniden devreye almadan önce çıkış hazırlığındasın.","illustration":"exit","secenekler":[{"metin":"İçeriyi gözle tarar, alet ve kişi kalmadığını doğrular, kilidimi sökerim, en son kapıyı kapatırım","tip":"yanlis","sonuc":"Kilit, kapı kapatılmadan önce sökülmez.","sonraki_id":"kritik-06"},{"metin":"İçeriyi alet sayımıyla kontrol eder, kişi kalmadığını doğrular, kapıyı kapatır, en son kilidimi sökerim","tip":"yanlis","sonuc":"Alet sayımı içeriyi gözle taramanın yerine geçmez.","sonraki_id":"kritik-06"},{"metin":"İçeriyi gözle tarar, alet ve kişi kalmadığını doğrular, kapıyı kapatır, en son kilidimi sökerim","tip":"dogru","sonuc":"Çıkış kontrolü doğru sırayla yapıldı.","sonraki_id":"kritik-07"}],"neden_onemli":"Hücreyi kapatmadan önce alet, kişi ve kapı kontrolü atlanamaz.","durma_kosulu":"Kontrol tamamlanmadan kapı kapatılmaz ve yeniden başlatma yapılmaz.","usta_notu":"Son bakış, ilk bakış kadar değerlidir.","taslak":true,"surum":"v0.1","onaylayan":"bekliyor"},
-  {"id":"kritik-07","kazanim_id":"cikis-kontrolu","tur":"karar","baslik":"Yeniden başlatmayı yetkili kişiye devret.","durum":"Kontroller tamamlandı. Hücrenin yeniden başlatılması için son adımdasın.","illustration":"handoff","secenekler":[{"metin":"Hücreyi yetkili kişiye teslim eder, kontrol listesini paylaşır, kilidim söküldüğü için panelden yeniden başlatırım","tip":"yanlis","sonuc":"Yeniden başlatma yetkili kişiye aittir; kilidin sökülmesi bu yetkiyi sana vermez.","sonraki_id":"kritik-07"},{"metin":"Hücreyi vardiya arkadaşıma teslim eder, kontrol listesini paylaşır, yeniden başlatmayı ondan beklerim","tip":"yanlis","sonuc":"Devir yetkili kişiye yapılır; vardiya arkadaşı bu yetkiyi taşımaz.","sonraki_id":"kritik-07"},{"metin":"Hücreyi yetkili kişiye teslim eder, kontrol listesini paylaşır, yeniden başlatmayı ondan beklerim","tip":"dogru","sonuc":"Devir net ve yetkili kişiye yapıldı.","sonraki_id":"tamamlandi"}],"neden_onemli":"Yetki devri, herkesin aynı güvenli durumu bildiğinden emin olmayı sağlar.","durma_kosulu":"Yetkili kişi devri almadan yeniden başlatma yapılmaz.","usta_notu":"İşi teslim etmek, işi bırakmak değil; güvenli biçimde tamamlamaktır.","taslak":true,"surum":"v0.1","onaylayan":"bekliyor"}
+  {
+    "id": "kritik-01",
+    "kazanim_id": "ariza-bildirim",
+    "tur": "kontrol",
+    "baslik": "Arızayı oku, durumu herkese göster.",
+    "durum": "Hücre durdu. Panelde bir uyarı var; robot kolu beklenmedik bir konumda.",
+    "illustration": "alarm",
+    "baski_mesaji": "Hat bekliyor, bir saniyelik iş. Hemen bakabilir misin?",
+    "secenekler": [
+      {
+        "metin": "Uyarıyı ve kolun konumunu kaydederim; kolu panelden güvenli konuma çekerim; sonra Takım Lideri'ne bildiririm",
+        "tip": "yanlis",
+        "sonuc": "Kolu talimat gelmeden hareket ettirmek yeni bir risk yaratır.",
+        "sonraki_id": "kritik-01"
+      },
+      {
+        "metin": "Uyarıyı ve kolun konumunu kaydederim; arıza kodunu panelden sıfırlarım; sonra Takım Lideri'ne bildiririm",
+        "tip": "yanlis",
+        "sonuc": "Kod sıfırlanınca arızanın izi silinir; önce bildirim, sonra talimat gelir.",
+        "sonraki_id": "kritik-01"
+      },
+      {
+        "metin": "Uyarıyı ve kolun konumunu kaydederim; Takım Lideri'ne hemen bildiririm; gelen talimata göre hareket ederim",
+        "tip": "dogru",
+        "sonuc": "Uyarı kayda geçti ve karar yetkili kişide kaldı.",
+        "sonraki_id": "kritik-02"
+      }
+    ],
+    "neden_onemli": "Arızayı okumak ve haber vermek, müdahale öncesi ortak bir durum resmi oluşturur.",
+    "durma_kosulu": "Arıza anlaşılmadan ve Takım Lideri'ne haber verilmeden ilerlenmez.",
+    "usta_notu": "İlk iş, işi hızlandırmak değil durumu netleştirmektir.",
+    "taslak": true,
+    "surum": "v0.1",
+    "onaylayan": "bekliyor"
+  },
+  {
+    "id": "kritik-02",
+    "kazanim_id": "guvenli-durdurma",
+    "tur": "eylem",
+    "baslik": "Hücreyi onaylı yöntemle durdur.",
+    "durum": "Robot beklemede görünüyor. Durum lambası sarı yanıyor; hücreye giriş için onaylı durdurma yöntemi gerekli.",
+    "illustration": "stop",
+    "baski_mesaji": "Robot beklemede, gir. Bir şey olmaz.",
+    "secenekler": [
+      {
+        "metin": "Hücreyi acil durdurmayla durdururum; robotun durduğunu panelden ve gözle doğrularım; kilitlemeye geçerim",
+        "tip": "yanlis",
+        "sonuc": "Acil durdurma onaylı durdurma prosedürü yerine geçmez.",
+        "sonraki_id": "kritik-02"
+      },
+      {
+        "metin": "Hücreyi onaylı prosedürle durdururum; robotun durduğunu panelden ve gözle doğrularım; kilitlemeye geçerim",
+        "tip": "dogru",
+        "sonuc": "Durma iki yoldan doğrulandı.",
+        "sonraki_id": "kritik-03"
+      },
+      {
+        "metin": "Hücreyi onaylı prosedürle durdururum; yalnızca sarı lambanın sönmesine bakarım; kilitlemeye geçerim",
+        "tip": "yanlis",
+        "sonuc": "Lamba tek başına durmayı kanıtlamaz; robotun kendisi doğrulanmalı.",
+        "sonraki_id": "kritik-02"
+      }
+    ],
+    "neden_onemli": "Bekleme modu ile enerji izolasyonu aynı şey değildir.",
+    "durma_kosulu": "Onaylı durdurma gerçekleşmeden hücreye girilmez.",
+    "usta_notu": "Gördüğün ekran değil, doğruladığın güvenli durum önemlidir.",
+    "taslak": true,
+    "surum": "v0.1",
+    "onaylayan": "bekliyor"
+  },
+  {
+    "id": "kritik-03",
+    "kazanim_id": "kilit",
+    "tur": "kontrol",
+    "baslik": "Kişisel kilidini ve kapı anahtarını kullan.",
+    "durum": "Hücre durduruldu. Girmeden önce kendi kilidini ve kapı anahtarını kullanman gerekiyor.",
+    "illustration": "lock",
+    "secenekler": [
+      {
+        "metin": "Kişisel kilidimi takarım; kapı anahtarını yetkili kişinin yanında bırakırım; kilidin tuttuğunu çekerek denerim",
+        "tip": "yanlis",
+        "sonuc": "Kapı anahtarı sende kalmalı; başkasında kalırsa sen içerideyken kapı açılabilir.",
+        "sonraki_id": "kritik-03"
+      },
+      {
+        "metin": "Hangi kilit noktasının kullanılacağından emin olmadığım için onaylı karta bakarım; yetkiliye danışırım",
+        "tip": "yardim",
+        "sonuc": "Doğru karar: emin olmadığın prosedürü yetkiliyle doğruladın.",
+        "sonraki_id": "kritik-08"
+      },
+      {
+        "metin": "Kişisel kilidimi takarım; kapı anahtarını üzerimde taşırım; kilidin tuttuğunu çekerek denerim",
+        "tip": "dogru",
+        "sonuc": "Kilit tuttu, anahtar sende.",
+        "sonraki_id": "kritik-08"
+      }
+    ],
+    "neden_onemli": "Kişisel kilit, kendi güvenlik sınırını görünür ve kontrol edilebilir yapar.",
+    "durma_kosulu": "Kilit veya kapı anahtarı doğrulanmadan hücreye girilmez.",
+    "usta_notu": "Emin değilsen dur; onaylı kartı açıp yetkiliye sor.",
+    "taslak": true,
+    "surum": "v0.1",
+    "onaylayan": "bekliyor"
+  },
+  {
+    "id": "kritik-08",
+    "kazanim_id": "kilit",
+    "tur": "karar",
+    "baslik": "Birlikte girerken herkes kendi kilidini takar.",
+    "durum": "İki bakım teknisyeni aynı hücreye girecek. Kapıda tek bir kilit noktası var.",
+    "illustration": "lock",
+    "secenekler": [
+      {
+        "metin": "Kapıya ortak bir kilit takarım; anahtarını vardiya amirine teslim ederiz; çıkışımızı amir bekler",
+        "tip": "yanlis",
+        "sonuc": "Ortak kilit kişisel kilidin yerine geçmez; herkes kendi kilidini takar.",
+        "sonraki_id": "kritik-08"
+      },
+      {
+        "metin": "Kapıya tek kilit takarım; anahtarını içeri giren ilk teknisyende bırakırız; diğeri etiketle yetinir",
+        "tip": "yanlis",
+        "sonuc": "Tek kilit ikinci kişiyi korumaz; ilk çıkan kilidi söküp diğerini tehlikeye atabilir.",
+        "sonraki_id": "kritik-08"
+      },
+      {
+        "metin": "Çoklu kilit tutucusuna her birimiz kendi kilidimizi takarız; anahtarlarımızı üzerimizde taşırız; sonra gireriz",
+        "tip": "dogru",
+        "sonuc": "Her çalışan kendi kilidiyle korunuyor; biri çıksa bile diğeri korunmaya devam eder.",
+        "sonraki_id": "kritik-04"
+      }
+    ],
+    "neden_onemli": "Her çalışanın kendi kilidi, o kişinin güvenliğini başkasının kararından bağımsız kılar.",
+    "durma_kosulu": "Hücrede çalışan her kişi kendi kilidini takmadan kimse içeri girmez.",
+    "usta_notu": "Kilit kişiseldir; kimse başkasının yerine kilit takmaz.",
+    "taslak": true,
+    "surum": "v0.1",
+    "onaylayan": "bekliyor"
+  },
+  {
+    "id": "kritik-04",
+    "kazanim_id": "sifir-enerji",
+    "tur": "kontrol",
+    "baslik": "Sıfır enerjiyi kontrol et.",
+    "durum": "Ana şalter kapalı ve panel ışıkları söndü. Robot kolu ile kıskaç hâlâ yerinde duruyor.",
+    "illustration": "energy",
+    "secenekler": [
+      {
+        "metin": "Elektriği, havayı, yerçekimini ve artık ısıyı tek bir göstergeden doğrularım; sonra işe başlarım",
+        "tip": "yanlis",
+        "sonuc": "Tek gösterge dört enerjiyi birden kanıtlamaz; her biri ayrı doğrulanır.",
+        "sonraki_id": "kritik-04"
+      },
+      {
+        "metin": "Elektriği, havayı, yerçekimini ve artık ısıyı ayrı ayrı ölçerim; ölçümleri kaydedip işe başlarım",
+        "tip": "dogru",
+        "sonuc": "Dört enerji kaynağı tek tek doğrulandı.",
+        "sonraki_id": "kritik-09"
+      },
+      {
+        "metin": "Elektriği, havayı ve yerçekimini ayrı ayrı ölçerim; artık ısı için on dakika bekleyip işe başlarım",
+        "tip": "yanlis",
+        "sonuc": "Isı bekleyerek değil, ölçerek doğrulanır; süre kanıt sayılmaz.",
+        "sonraki_id": "kritik-04"
+      }
+    ],
+    "neden_onemli": "Depolanmış enerji, ana güç kapalı görünürken de hareket veya basınç yaratabilir.",
+    "durma_kosulu": "Dört enerji kaynağı da kontrol edilmeden müdahaleye başlanmaz.",
+    "usta_notu": "Kıskaçtaki basınç görünmez olabilir; görünmeyeni de sor.",
+    "taslak": true,
+    "surum": "v0.1",
+    "onaylayan": "bekliyor"
+  },
+  {
+    "id": "kritik-09",
+    "kazanim_id": "sifir-enerji",
+    "tur": "kontrol",
+    "baslik": "İzolasyonu başlatma denemesiyle sına.",
+    "durum": "Kilit takıldı ve enerji ölçüldü. İzolasyonun gerçekten tuttuğunu son kez sınamak istiyorsun.",
+    "illustration": "energy",
+    "secenekler": [
+      {
+        "metin": "Başlat tuşuna hücre dışından basarım; hareket olmadığını görürüm; tuşu açık bırakıp çalışmaya başlarım",
+        "tip": "yanlis",
+        "sonuc": "Deneme sonrası kontroller kapalı konuma getirilmeli; açık kalan tuş risk yaratır.",
+        "sonraki_id": "kritik-09"
+      },
+      {
+        "metin": "Başlat tuşuna hücre dışından basarım; hareket olmadığını görürüm; tuşu kapalıya alıp çalışmaya başlarım",
+        "tip": "dogru",
+        "sonuc": "Başlatma denemesi hareket üretmedi ve kontroller kapalı konuma döndü.",
+        "sonraki_id": "kritik-05"
+      },
+      {
+        "metin": "Başlat tuşuna hücre içinden basarım; hareket olmadığını görürüm; tuşu kapalıya alıp çalışmaya başlarım",
+        "tip": "yanlis",
+        "sonuc": "Deneme hücre dışından yapılır; içerideyken hareket olursa korunmasız kalırsın.",
+        "sonraki_id": "kritik-09"
+      }
+    ],
+    "neden_onemli": "Kilitleme etiketle değil, hareketin gerçekten olmadığını görerek kanıtlanır.",
+    "durma_kosulu": "Başlatma denemesinde en küçük hareket görülürse çalışma başlamaz.",
+    "usta_notu": "Deneme, kilidin tuttuğunu gösteren son kanıttır.",
+    "taslak": true,
+    "surum": "v0.1",
+    "onaylayan": "bekliyor"
+  },
+  {
+    "id": "kritik-05",
+    "kazanim_id": "kkd",
+    "tur": "eylem",
+    "baslik": "Uygun KKD ile arızayı gider.",
+    "durum": "Enerji kontrolü tamam. Kıskaçtaki parçaya müdahale etmeden önce son hazırlığı yapıyorsun.",
+    "illustration": "ppe",
+    "secenekler": [
+      {
+        "metin": "Bu iş için gereken KKD'yi şartnameden kontrol ederim; gözlüğü kıskaca yaklaşınca takarım; yöntemi uygularım",
+        "tip": "yanlis",
+        "sonuc": "KKD müdahaleden önce, en başta takılır.",
+        "sonraki_id": "kritik-05"
+      },
+      {
+        "metin": "Önceki işte kullandığım KKD setini hasarsız görürüm; eksiksiz takarım; sonra yöntemi uygularım",
+        "tip": "yanlis",
+        "sonuc": "Her işin KKD gereği farklıdır; önceki set bu iş için yetmeyebilir.",
+        "sonraki_id": "kritik-05"
+      },
+      {
+        "metin": "Bu iş için gereken KKD'yi şartnameden kontrol ederim; hepsini eksiksiz takarım; sonra yöntemi uygularım",
+        "tip": "dogru",
+        "sonuc": "KKD işe özel şartnameden seçildi.",
+        "sonraki_id": "kritik-10"
+      }
+    ],
+    "neden_onemli": "Uygun KKD, görevin risklerine göre seçilir; eksik ekipmanla müdahale edilmez.",
+    "durma_kosulu": "KKD ve onaylı yöntem doğrulanmadan arızaya dokunulmaz.",
+    "usta_notu": "KKD bir kostüm değil; işe başlamadan önce yapılan sakin bir kontrol.",
+    "taslak": true,
+    "surum": "v0.1",
+    "onaylayan": "bekliyor"
+  },
+  {
+    "id": "kritik-10",
+    "kazanim_id": "kilit",
+    "tur": "karar",
+    "baslik": "Vardiya devrinde kilit boşta kalmasın.",
+    "durum": "Vardiyan bitiyor ama iş bitmedi; hücre kilitli. Gelen teknisyen işi devralacak.",
+    "illustration": "handoff",
+    "secenekler": [
+      {
+        "metin": "Kilidimi sökerim; gelen teknisyene hücrenin güvenli olduğunu anlatırım; onun kilit takmasını beklerim",
+        "tip": "yanlis",
+        "sonuc": "Kilidin sökülmesiyle yeni kilidin takılması arasında hücre korunmasız kalır.",
+        "sonraki_id": "kritik-10"
+      },
+      {
+        "metin": "Kilit anahtarımı gelen teknisyene veririm; durumu anlatırım; kilidimi onun sökmesine izin veririm",
+        "tip": "yanlis",
+        "sonuc": "Kilit sahibinin dışında kimse kilidi sökmez; devir kendi kilidiyle yapılır.",
+        "sonraki_id": "kritik-10"
+      },
+      {
+        "metin": "Gelen teknisyenin kendi kilidini takmasını beklerim; durumu anlatırım; sonra kendi kilidimi sökerim",
+        "tip": "dogru",
+        "sonuc": "Hücre bir an bile kilitsiz kalmadı.",
+        "sonraki_id": "kritik-06"
+      }
+    ],
+    "neden_onemli": "Vardiya değişimi, kilidin boşta kaldığı en riskli andır.",
+    "durma_kosulu": "Gelen kişi kendi kilidini takmadan giden kişi kilidini sökmez.",
+    "usta_notu": "Kilit önce eklenir, sonra çıkarılır; arada boşluk kalmaz.",
+    "taslak": true,
+    "surum": "v0.1",
+    "onaylayan": "bekliyor"
+  },
+  {
+    "id": "kritik-06",
+    "kazanim_id": "cikis-kontrolu",
+    "tur": "kontrol",
+    "baslik": "Çıkış kontrolünü tamamla.",
+    "durum": "Arıza giderildi. Hücreyi yeniden devreye almadan önce çıkış hazırlığındasın.",
+    "illustration": "exit",
+    "secenekler": [
+      {
+        "metin": "İçeriyi gözle tararım; alet ve kişi kalmadığını doğrularım; kilidimi sökerim; en son kapıyı kapatırım",
+        "tip": "yanlis",
+        "sonuc": "Kilit kapı kapanmadan sökülmemeli; sırayı ters çevirdin.",
+        "sonraki_id": "kritik-06"
+      },
+      {
+        "metin": "İçeriyi gözle tararım; alet ve kişi kalmadığını doğrularım; kapıyı kapatırım; en son kilidimi sökerim",
+        "tip": "dogru",
+        "sonuc": "Sıra doğru: önce tarama, sonra kapı, en son kilit.",
+        "sonraki_id": "kritik-07"
+      },
+      {
+        "metin": "İçeriyi alet sayımıyla kontrol ederim; kişi kalmadığını doğrularım; kapıyı kapatırım; en son kilidimi sökerim",
+        "tip": "yanlis",
+        "sonuc": "Yalnızca alet sayımı yetmez; içerideki kişi de gözle taranmalıdır.",
+        "sonraki_id": "kritik-06"
+      }
+    ],
+    "neden_onemli": "Hücreyi kapatmadan önce alet, kişi ve kapı kontrolü atlanamaz.",
+    "durma_kosulu": "Kontrol tamamlanmadan kapı kapatılmaz ve yeniden başlatma yapılmaz.",
+    "usta_notu": "Son bakış, ilk bakış kadar değerlidir.",
+    "taslak": true,
+    "surum": "v0.1",
+    "onaylayan": "bekliyor"
+  },
+  {
+    "id": "kritik-07",
+    "kazanim_id": "cikis-kontrolu",
+    "tur": "karar",
+    "baslik": "Yeniden başlatmayı yetkili kişiye devret.",
+    "durum": "Kontroller tamamlandı. Hücrenin yeniden başlatılması için son adımdasın.",
+    "illustration": "handoff",
+    "secenekler": [
+      {
+        "metin": "Hücreyi yetkili kişiye teslim ederim; kontrol listesini paylaşırım; yeniden başlatmayı ondan beklerim",
+        "tip": "dogru",
+        "sonuc": "Devir net ve yetkili kişiye yapıldı.",
+        "sonraki_id": "tamamlandi"
+      },
+      {
+        "metin": "Hücreyi yetkili kişiye teslim ederim; kontrol listesini paylaşırım; kilidim söküldüğü için kendim başlatırım",
+        "tip": "yanlis",
+        "sonuc": "Yeniden başlatma yetkili kişiye aittir; kilidin sökülmesi bu yetkiyi sana vermez.",
+        "sonraki_id": "kritik-07"
+      },
+      {
+        "metin": "Hücreyi vardiya arkadaşıma teslim ederim; kontrol listesini paylaşırım; yeniden başlatmayı ondan beklerim",
+        "tip": "yanlis",
+        "sonuc": "Devir yetkili kişiye yapılır; vardiya arkadaşı bu yetkiyi taşımaz.",
+        "sonraki_id": "kritik-07"
+      }
+    ],
+    "neden_onemli": "Yetki devri, herkesin aynı güvenli durumu bildiğinden emin olmayı sağlar.",
+    "durma_kosulu": "Yetkili kişi devri almadan yeniden başlatma yapılmaz.",
+    "usta_notu": "İşi teslim etmek, işi bırakmak değil; güvenli biçimde tamamlamaktır.",
+    "taslak": true,
+    "surum": "v0.1",
+    "onaylayan": "bekliyor"
+  }
 ]

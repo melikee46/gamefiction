@@ -507,6 +507,349 @@
       ]
     },
     {
+      "id": "s4",
+      "kod": "S4",
+      "baslik": "Teknik arıza teşhisi",
+      "aciklama": "Kaynak, robot ve hava hattı arızalarında doğru kontrolü ve doğru sırayı seç.",
+      "durum": "acik",
+      "rozet_id": "teknik",
+      "taslak": true,
+      "surum": "v0.1",
+      "onaylayan": "bekliyor",
+      "kartlar": [
+        {
+          "id": "teknik-01",
+          "tur": "karar",
+          "baslik": "Zayıf noktanın nedenini gider.",
+          "durum": "Son vardiyada kaynak noktaları sökülünce küçük kalıyor. Elektrot ucu aşınmış görünüyor ve üretim sürüyor.",
+          "illustration": "energy",
+          "secenekler": [
+            {
+              "metin": "Elektrot ucunu bilenir veya değiştirir, üretime devam edip ilk parçada nokta çapını kontrol ederim",
+              "tip": "yanlis",
+              "sonuc": "Düzeltmeyi önce deneme noktasıyla doğrulamak gerekir; hatalı parçalar üretime karışabilir.",
+              "sonraki_id": "teknik-01"
+            },
+            {
+              "metin": "Elektrot ucunu bilenir veya değiştirir, sonra deneme noktası kaynatıp çapını kontrol ederim",
+              "tip": "dogru",
+              "sonuc": "Önce uç düzeltildi, sonra deneme noktasıyla doğrulandı.",
+              "sonraki_id": "teknik-02"
+            },
+            {
+              "metin": "Kaynak akımını bir kademe yükseltir, sonra deneme noktası kaynatıp nokta çapını da kontrol ederim",
+              "tip": "yanlis",
+              "sonuc": "Akımı artırmak aşınmayı gizler, gidermez; uç aşınmaya devam eder.",
+              "sonraki_id": "teknik-01"
+            }
+          ],
+          "neden_onemli": "Aşınmış uç temas alanını büyütür, akım yoğunluğu düşer ve nokta zayıf kalır.",
+          "durma_kosulu": "Elektrot ucu kontrol edilmeden ve deneme noktası doğrulanmadan üretime devam edilmez.",
+          "usta_notu": "Aşınan ucu akımla telafi etme; ucu düzelt.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "teknik-02",
+          "tur": "kontrol",
+          "baslik": "Soğutma suyu uyarısını değerlendir.",
+          "durum": "Kaynak ünitesi soğutma suyu akış uyarısı verdi. Elektrot uçları normalden sıcak.",
+          "illustration": "energy",
+          "secenekler": [
+            {
+              "metin": "Kaynağı durdurur, soğutma suyu vanasını bir tur açar, akışı ölçmeden yeniden başlarım",
+              "tip": "yanlis",
+              "sonuc": "Akış doğrulanmadan başlanmaz; vana ayarı akışın geldiğini göstermez.",
+              "sonraki_id": "teknik-02"
+            },
+            {
+              "metin": "Kaynağı kısa süre durdurur, uçlar soğuyunca soğutma suyu akışına bakmadan yeniden başlarım",
+              "tip": "yanlis",
+              "sonuc": "Uçların soğuması nedeni gidermez; akış sorunu aynen devam eder.",
+              "sonraki_id": "teknik-02"
+            },
+            {
+              "metin": "Kaynağı durdurur, soğutma suyu akışını doğrular, akış normale dönmeden yeniden başlamam",
+              "tip": "dogru",
+              "sonuc": "Akış doğrulanmadan kaynağa dönülmedi.",
+              "sonraki_id": "teknik-03"
+            }
+          ],
+          "neden_onemli": "Soğutulmayan elektrot hızla aşınır, parçaya yapışabilir ve kaynak ünitesine zarar verebilir.",
+          "durma_kosulu": "Soğutma suyu akışı doğrulanmadan kaynağa başlanmaz.",
+          "usta_notu": "Sıcak uç, soğutmanın çalışmadığını gösteren ilk işarettir.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "teknik-03",
+          "tur": "karar",
+          "baslik": "Çarpışma sonrası kayan noktaları düzelt.",
+          "durum": "Tabanca bir fikstüre çarptı. Sonraki parçalarda kaynak noktaları birkaç milimetre kayık çıkıyor.",
+          "illustration": "alarm",
+          "secenekler": [
+            {
+              "metin": "Noktaları programda birkaç milimetre kaydırıp düzeltir, tabanca hizasını üretimden sonra kontrol ederim",
+              "tip": "yanlis",
+              "sonuc": "Kaydırma kök nedeni saklar; tabanca eğilmişse hata başka noktalarda yeniden çıkar.",
+              "sonraki_id": "teknik-03"
+            },
+            {
+              "metin": "Aracın sıfır noktasını (TCP) yeniden ölçer, tabanca hizasını kontrol etmeden noktaları denerim",
+              "tip": "yanlis",
+              "sonuc": "TCP'yi ölçmeden önce tabancanın fiziksel durumu kontrol edilir; eğri tabanca doğru ölçülemez.",
+              "sonraki_id": "teknik-03"
+            },
+            {
+              "metin": "Tabanca ve elektrot hizasını kontrol eder, aracın sıfır noktasını (TCP) yeniden ölçer, noktaları denerim",
+              "tip": "dogru",
+              "sonuc": "Önce fiziksel durum, sonra yazılım ölçümü yapıldı.",
+              "sonraki_id": "teknik-04"
+            }
+          ],
+          "neden_onemli": "Tabanca eğrilirse araç sıfır noktası (TCP) değişir; programı kaydırmak sorunu çözmez, saklar.",
+          "durma_kosulu": "Tabanca ve elektrot hizası kontrol edilmeden program noktaları değiştirilmez.",
+          "usta_notu": "Önce fiziksel durum, sonra yazılım.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "teknik-04",
+          "tur": "kontrol",
+          "baslik": "Konum kaybı alarmını doğru yönet.",
+          "durum": "Robot açılışta eksen konumunu kaybettiğini bildiriyor. Kayıtlarda enkoder pili uyarısı var.",
+          "illustration": "alarm",
+          "secenekler": [
+            {
+              "metin": "Pili değiştirir, eski kalibrasyon dosyasını yükleyip robotu önce düşük, sonra tam hızda denerim",
+              "tip": "yanlis",
+              "sonuc": "Konum kaybından sonra tam hızda çalıştırmak çarpışma riski yaratır; kalibrasyon yetkili kişiyle yapılır.",
+              "sonraki_id": "teknik-04"
+            },
+            {
+              "metin": "Robotu manuel düşük hızda eski konumuna getirip alarmı sıfırlar, çevrimi kısa süre izlerim",
+              "tip": "yanlis",
+              "sonuc": "Alarmı sıfırlamak konumu eşlemez; robot yanlış konum bilgisiyle çalışır.",
+              "sonraki_id": "teknik-04"
+            },
+            {
+              "metin": "Pil ve kalibrasyon (mastering) işini bakım ekibine bildirir, bitene kadar robotu çalıştırmam",
+              "tip": "dogru",
+              "sonuc": "Konumunu bilmeyen robot çalıştırılmadı; iş yetkili kişiye bırakıldı.",
+              "sonraki_id": "teknik-05"
+            }
+          ],
+          "neden_onemli": "Kalibrasyon, robotun mekanik konumunu kayıtlı konumla eşler; yanlışsa robot hatalı noktaya gider.",
+          "durma_kosulu": "Kalibrasyon yetkili bakım ekibi yapmadan robot çalıştırılmaz.",
+          "usta_notu": "Konumunu bilmeyen robotu çalıştırma.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "teknik-05",
+          "tur": "kontrol",
+          "baslik": "Kıskaç sıkma kuvvetini geri kazan.",
+          "durum": "Kıskaç parçayı gevşek tutuyor. Hat basıncı normalden düşük.",
+          "illustration": "energy",
+          "secenekler": [
+            {
+              "metin": "Regülatörü sonuna kadar açıp basıncı yükseltir, kıskacın sıkma kuvvetini ardından denerim",
+              "tip": "yanlis",
+              "sonuc": "Regülatörü zorlamak ekipmana ve parçaya zarar verir; önce düşüklüğün nedeni bulunur.",
+              "sonraki_id": "teknik-05"
+            },
+            {
+              "metin": "Hat basıncını ve hazırlık ünitesini kontrol eder, nedeni bulur, basıncı onaylı değere getiririm",
+              "tip": "dogru",
+              "sonuc": "Nedeni bulup onaylı değere ayarladın.",
+              "sonraki_id": "teknik-06"
+            },
+            {
+              "metin": "Kıskaç silindirinin contasını değiştirir, hat basıncına bakmadan kıskacın sıkmasını denerim",
+              "tip": "yanlis",
+              "sonuc": "Basınç düşüklüğü hat kaynaklıysa conta değişimi sorunu çözmez.",
+              "sonraki_id": "teknik-05"
+            }
+          ],
+          "neden_onemli": "Düşük basınç sıkma kuvvetini azaltır; ayarı zorlamak ekipmanı bozar ve güvenliği düşürür.",
+          "durma_kosulu": "Hat basıncı ve hazırlık ünitesi kontrol edilmeden regülatör ayarı değiştirilmez.",
+          "usta_notu": "Sebebi bul, sonra ayar yap.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "teknik-06",
+          "tur": "karar",
+          "baslik": "Dikişteki gözenekleri araştır.",
+          "durum": "MIG dikişinde küçük delikler görülüyor. Tel ve akım ayarı değişmedi.",
+          "illustration": "alarm",
+          "secenekler": [
+            {
+              "metin": "Gaz akışını yükseltir, hortuma ve nozula bakmadan deneme dikişi çekerim",
+              "tip": "yanlis",
+              "sonuc": "Akışı artırmak kaçak varsa çözmez; hortum ve nozul önce kontrol edilir.",
+              "sonraki_id": "teknik-06"
+            },
+            {
+              "metin": "Telin ucunu keser, gaz akışını ve hortumu kontrol etmeden deneme dikişi çekerim",
+              "tip": "yanlis",
+              "sonuc": "Tel ucu gözeneğin ana nedeni değildir; gaz hattı kontrol edilmeden devam edilmez.",
+              "sonraki_id": "teknik-06"
+            },
+            {
+              "metin": "Gaz akışını ve hortumu kontrol eder, nozulu temizleyip deneme dikişi çekerim",
+              "tip": "dogru",
+              "sonuc": "Gaz hattı ve nozul kontrol edildi, çözüm denendi.",
+              "sonraki_id": "teknik-07"
+            }
+          ],
+          "neden_onemli": "Gözenek çoğunlukla koruyucu gazın dikiş bölgesini tam örtememesinden kaynaklanır.",
+          "durma_kosulu": "Gaz hattı ve nozul kontrol edilmeden dikişe devam edilmez.",
+          "usta_notu": "Delik gören, önce gaza bakar.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "teknik-07",
+          "tur": "karar",
+          "baslik": "Sıçrayan noktanın sebebini ayır.",
+          "durum": "Nokta kaynağında erimiş metal sıçrıyor, noktalar düzensiz. Elektrotlar yeni.",
+          "illustration": "energy",
+          "secenekler": [
+            {
+              "metin": "Akımı düşürüp kaynak süresini uzatarak, parça temasına bakmadan deneme noktası kaynatırım",
+              "tip": "yanlis",
+              "sonuc": "Parametre değiştirmek nedeni gidermez; önce temas ve kuvvet doğrulanır.",
+              "sonraki_id": "teknik-07"
+            },
+            {
+              "metin": "Sıkıştırma kuvvetini artırır, parça temasını ve aralığı kontrol etmeden deneme noktası kaynatırım",
+              "tip": "yanlis",
+              "sonuc": "Parça aralığı varsa kuvveti artırmak sorunu çözmez; temas kontrol edilir.",
+              "sonraki_id": "teknik-07"
+            },
+            {
+              "metin": "Sıkıştırma kuvvetini ve parça temasını kontrol edip onaylı değere getirir, deneme noktası atarım",
+              "tip": "dogru",
+              "sonuc": "Kuvvet ve temas doğrulandı, sonra deneme yapıldı.",
+              "sonraki_id": "teknik-08"
+            }
+          ],
+          "neden_onemli": "Yetersiz sıkıştırma veya parçalar arası boşluk akımı dar alana yığar ve sıçramaya yol açar.",
+          "durma_kosulu": "Parça teması ve sıkıştırma kuvveti kontrol edilmeden akım ayarı değiştirilmez.",
+          "usta_notu": "Sıçrama bir belirtidir; önce temasa bak.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "teknik-08",
+          "tur": "kontrol",
+          "baslik": "Kıskaç sinyali gelmiyor.",
+          "durum": "Robot kıskaç 'kapalı' sinyalini beklediği için çevrim ortasında duruyor. Kıskaç gözle bakınca kapalı.",
+          "illustration": "alarm",
+          "secenekler": [
+            {
+              "metin": "Sensörü sıfır konumuna yeniden ayarlar, kıskacı elle tam kapatıp çevrime devam ederim",
+              "tip": "yanlis",
+              "sonuc": "Ayar değiştirmek sinyali sahte üretir; kıskaç gerçekte açıksa risk oluşur.",
+              "sonraki_id": "teknik-08"
+            },
+            {
+              "metin": "Sensör kablosunu kontrol eder, sinyal gelmediği için kıskaç sinyalini panelden zorlarım",
+              "tip": "yanlis",
+              "sonuc": "Sinyali zorlamak emniyet kontrolünü atlamaktır; yapılmaz.",
+              "sonraki_id": "teknik-08"
+            },
+            {
+              "metin": "Sensör yerini ve kablosunu kontrol eder, sinyal gelmezse bakıma bildirir, sinyali zorlamam",
+              "tip": "dogru",
+              "sonuc": "Sinyal zorlanmadı, sorun yetkiliye bildirildi.",
+              "sonraki_id": "teknik-09"
+            }
+          ],
+          "neden_onemli": "Sinyali zorlamak emniyet kontrolünü atlar; kıskaç aslında açık olabilir.",
+          "durma_kosulu": "Emniyet sinyali zorlanmaz veya atlanmaz.",
+          "usta_notu": "Gözün gördüğü ile sensörün gördüğü aynı olmak zorunda değil.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "teknik-09",
+          "tur": "karar",
+          "baslik": "Çarpışma alarmından sonra kontrollü başla.",
+          "durum": "Robot çarpışma alarmıyla durdu. Tabanca bir fikstüre temas etmiş görünüyor.",
+          "illustration": "alarm",
+          "secenekler": [
+            {
+              "metin": "Alarmı sıfırlar, robotu düşük hızda deneme çevrimine alır, hasar kontrolünü sonra yaparım",
+              "tip": "yanlis",
+              "sonuc": "Hasar kontrolü önce yapılır; gizli hasarlı robot deneme çevriminde risk yaratır.",
+              "sonraki_id": "teknik-09"
+            },
+            {
+              "metin": "Hücreyi onaylı durdurup kilitler, alarmı sıfırlar, hasarı bakım onayı beklemeden düşük hızda denerim",
+              "tip": "yanlis",
+              "sonuc": "Hasar kontrolü ve bakım onayı olmadan robot yeniden çalıştırılmaz.",
+              "sonraki_id": "teknik-09"
+            },
+            {
+              "metin": "Hücreyi onaylı durdurup kilitler, tabanca ve kolda hasara bakar, bakım onayını beklerim",
+              "tip": "dogru",
+              "sonuc": "Hasar kontrolü yapıldı, bakım onayı beklendi.",
+              "sonraki_id": "teknik-10"
+            }
+          ],
+          "neden_onemli": "Çarpışma tabancada, fikstürde veya robot eksenlerinde gizli hasar bırakabilir.",
+          "durma_kosulu": "Hasar kontrolü ve bakım onayı olmadan yeniden başlatılmaz.",
+          "usta_notu": "Alarmı sıfırlamak sorunu çözmez, yalnızca susturur.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        },
+        {
+          "id": "teknik-10",
+          "tur": "kontrol",
+          "baslik": "Kaynak kontrol ünitesi hatasını kayda al.",
+          "durum": "Kaynak kontrol ünitesi bir hata kodu gösteriyor ve nokta atmıyor.",
+          "illustration": "alarm",
+          "secenekler": [
+            {
+              "metin": "Hata kodunu kaydetmeden sıfırlar, nokta atıp atmadığına bakmak için kaynağı yeniden denerim",
+              "tip": "yanlis",
+              "sonuc": "Kod silinirse bakım ekibi sorunu bulamaz; önce kayda alınır.",
+              "sonraki_id": "teknik-10"
+            },
+            {
+              "metin": "Hata kodunu kaydeder, kaynak ünitesinin parametrelerini fabrika değerine döndürüp yeniden denerim",
+              "tip": "yanlis",
+              "sonuc": "Parametreleri sıfırlamak yetkisiz değişikliktir ve hattın ayarını bozar.",
+              "sonraki_id": "teknik-10"
+            },
+            {
+              "metin": "Hata kodunu kaydeder, kodu sıfırlamadan ve parametreye dokunmadan bakım ekibine bildiririm",
+              "tip": "dogru",
+              "sonuc": "Kanıt korundu, parametre değiştirilmedi, sorun yetkiliye bildirildi.",
+              "sonraki_id": "tamamlandi"
+            }
+          ],
+          "neden_onemli": "Hata kodu kök neden için tek ipucudur; silinirse sorun bulunamaz.",
+          "durma_kosulu": "Hata kodu kaydedilmeden sıfırlanmaz, parametreler yetkisiz değiştirilmez.",
+          "usta_notu": "Parametre sana ait değil; kod ise kanıttır.",
+          "taslak": true,
+          "surum": "v0.1",
+          "onaylayan": "bekliyor"
+        }
+      ]
+    },
+    {
       "id": "kilitli-pres",
       "kod": "S4",
       "baslik": "Pres atölyesi",
@@ -546,6 +889,12 @@
       "id": "tekrar",
       "baslik": "Ramak kala rozeti",
       "aciklama": "S3 Tekrar senaryosu tamamlanınca açılır.",
+      "durum": "simülasyon"
+    },
+    {
+      "id": "teknik",
+      "baslik": "Teknik teşhis rozeti",
+      "aciklama": "S4 Teknik arıza teşhisi tamamlanınca açılır.",
       "durum": "simülasyon"
     },
     {

@@ -708,11 +708,6 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
                     {card.baski_mesaji}
                   </div>
                 )}
-                {card.durma_kosulu && (
-                  <p className="muted microcopy" style={{ marginTop: 10, marginBottom: 0 }}>
-                    <strong>{uiText.play.stopConditionLabel}:</strong> {card.durma_kosulu}
-                  </p>
-                )}
                 <small className="draft-label">{uiText.draftLabel}</small>
               </Card>
               <div className="decision-label">{uiText.play.decisionPrompt}</div>
@@ -720,7 +715,7 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
                 {options.map((option) => (
                   <Button
                     key={option.metin}
-                    variant={option.tip === 'yardim' ? 'safe' : 'primary'}
+                    variant="primary"
                     onClick={() => choose(option)}
                   >
                     {option.metin}
@@ -730,10 +725,7 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
             </>
           )}
 
-          <div className="why">
-            <strong>{uiText.play.whyLabel}</strong>
-            <span>{card.neden_onemli}</span>
-          </div>
+          {phase === 'result' && (
           <div className="usta-note">
             <OperatorSilhouette silhouette={characters[0].silhouette} size={40} />
             <div className="usta-note-body">
@@ -763,6 +755,7 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
               </div>
             </div>
           </div>
+          )}
 
           <p className="microcopy muted">{uiText.play.noTimerNote}</p>
           <Button variant="ghost" onClick={() => setPhase('menu')}>
@@ -849,6 +842,12 @@ function Result({
         <strong>{uiText.play.whyLabel}</strong>
         <span>{card.neden_onemli}</span>
       </div>
+      {card.durma_kosulu && (
+        <div className="result-detail">
+          <strong>{uiText.play.stopConditionLabel}</strong>
+          <span>{card.durma_kosulu}</span>
+        </div>
+      )}
       <Button variant="safe" onClick={onNext}>
         {uiText.play.nextStep}
       </Button>

@@ -8,15 +8,15 @@
   "riskler": [
     {"id":"gozluk","etiket":"Gözlük alında","ipucu":"Gözlük gözünde değilse dur ve tak."},
     {"id":"elektrot","etiket":"Aşınmış elektrot başlığı","ipucu":"Başlığın ucunu kontrol et."},
-    {"id":"hortum","etiket":"Hasarlı hortum","ipucu":"Hava hattında kesik veya ezik ara."},
+    {"id":"hortum","etiket":"Hasarlı hortum","ipucu":"Hava hattında kesik veya ezik olup olmadığına bak."},
     {"id":"yanici","etiket":"Yanıcı malzeme","ipucu":"Kaynak alanında yanıcı malzeme olmamalı."},
     {"id":"zemin","etiket":"Kirli zemin","ipucu":"Ayağının bastığı alanı da kontrol et."}
   ],
   "kaynak_noktalari": [
-    {"id":"k1","baslik":"Başlık biraz daha gider","ipucu":"Aşınmayı görünce değiştirmek veya bildirmek gerekir.","guvenli":false},
+    {"id":"k1","baslik":"Başlık biraz daha dayanır","ipucu":"Aşınma görüldüğünde başlık değiştirilir veya bildirilir.","guvenli":false},
     {"id":"k2","baslik":"Dün kontrol edildi","ipucu":"Her vardiya kendi kontrolünü yapar.","guvenli":false},
     {"id":"k3","baslik":"Dikiş temiz görünüyor","ipucu":"Bu kaynak noktası geçer.","guvenli":true},
-    {"id":"k4","baslik":"Kıvılcım izi var","ipucu":"Ayır ve yetkiliye bildir.","guvenli":false},
+    {"id":"k4","baslik":"Kıvılcım izi var","ipucu":"Noktayı ayır ve yetkiliye bildir.","guvenli":false},
     {"id":"k5","baslik":"Dikiş düzgün","ipucu":"Görsel kontrolünü kayda al.","guvenli":true}
   ]
 }

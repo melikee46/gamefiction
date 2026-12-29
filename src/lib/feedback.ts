@@ -76,9 +76,13 @@ export function getTurkishVoice(): SpeechSynthesisVoice | null {
       return null
     }
     const voices = window.speechSynthesis.getVoices()
+    const trVoices = voices.filter((item) => item.lang.toLowerCase().startsWith('tr'))
+    const maleHint = /tolga|cem|ahmet|murat|erkek|male/i
+    const femaleHint = /emel|yelda|female|kad[ıi]n/i
     return (
-      voices.find((item) => item.lang.toLowerCase() === 'tr-tr') ??
-      voices.find((item) => item.lang.toLowerCase().startsWith('tr')) ??
+      trVoices.find((item) => maleHint.test(item.name) && !femaleHint.test(item.name)) ??
+      trVoices.find((item) => item.lang.toLowerCase() === 'tr-tr') ??
+      trVoices[0] ??
       null
     )
   } catch {
@@ -99,6 +103,8 @@ export function speakTurkish(text: string): boolean {
     const utterance = new SpeechSynthesisUtterance(text)
     utterance.lang = 'tr-TR'
     utterance.voice = trVoice
+    utterance.rate = 1.12
+    utterance.pitch = 0.85
     window.speechSynthesis.speak(utterance)
     return true
   } catch {

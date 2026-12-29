@@ -11,6 +11,8 @@ function renderBadgeIcon(id: string) {
       return <IconShieldCheck size={26} />
     case 'tekrar':
       return <IconScale size={26} />
+    case 'teknik':
+      return <IconCompass size={26} />
     case 'altin':
       return <IconHeadphones size={26} />
     default:
@@ -22,6 +24,7 @@ export function isBadgeEarned(state: GameState, id: string): boolean {
   if (id === 'dijital') return state.digitalBadge || state.tamamlananSeviyeler.includes('s1')
   if (id === 'depolanmis-enerji') return state.tamamlananSeviyeler.includes('s2')
   if (id === 'tekrar') return state.tamamlananSeviyeler.includes('s3')
+  if (id === 'teknik') return state.tamamlananSeviyeler.includes('s4')
   if (id === 'altin') return state.goldBadge
   return false
 }

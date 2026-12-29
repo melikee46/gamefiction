@@ -30,9 +30,10 @@ function findLevelAndCard(targetCardId: string): {
   if (criticalCards.some((c) => c.id === targetCardId)) {
     return { levelId: 's1', variantIndex: 0, cards: criticalCards }
   }
-  const s2 = levelsData.seviyeler.find((l) => l.id === 's2')
-  if (s2?.kartlar?.some((c) => c.id === targetCardId)) {
-    return { levelId: 's2', variantIndex: 0, cards: s2.kartlar }
+  for (const lvl of levelsData.seviyeler) {
+    if (lvl.id !== 's1' && lvl.kartlar?.some((c) => c.id === targetCardId)) {
+      return { levelId: lvl.id, variantIndex: 0, cards: lvl.kartlar }
+    }
   }
   const s3 = levelsData.seviyeler.find((l) => l.id === 's3')
   const variants = s3?.varyantlar ?? []
@@ -52,13 +53,13 @@ function getLevelCards(levelId: string, variantIndex = 0): {
   baslik: string
   rozetId?: string
 } {
-  if (levelId === 's2') {
-    const s2 = levelsData.seviyeler.find((l) => l.id === 's2')
+  const cardLevel = levelId === 's1' ? undefined : levelsData.seviyeler.find((l) => l.id === levelId && l.kartlar?.length)
+  if (cardLevel?.kartlar) {
     return {
-      cards: s2?.kartlar ?? criticalCards,
-      kod: s2?.kod ?? 'S2',
-      baslik: s2?.baslik ?? 'Depolanmış enerji',
-      rozetId: s2?.rozet_id,
+      cards: cardLevel.kartlar,
+      kod: cardLevel.kod,
+      baslik: cardLevel.baslik,
+      rozetId: cardLevel.rozet_id,
     }
   }
   if (levelId === 's3') {
@@ -319,7 +320,7 @@ export function Demo({ forceOffline = false }: { forceOffline?: boolean }) {
 
   const initialTarget = requestedCardId ? findLevelAndCard(requestedCardId) : null
   const requestedLevel = searchParams.get('seviye')
-  const [activeLevelId, setActiveLevelId] = useState<string>(() => initialTarget?.levelId ?? (['s1', 's2', 's3'].includes(requestedLevel ?? '') ? requestedLevel! : 's1'))
+  const [activeLevelId, setActiveLevelId] = useState<string>(() => initialTarget?.levelId ?? (levelsData.seviyeler.some((l) => l.id === requestedLevel && l.durum === 'acik') ? requestedLevel! : 's1'))
   const [variantIndex, setVariantIndex] = useState<number>(() => initialTarget?.variantIndex ?? 0)
   const [phase, setPhase] = useState<Phase>(() =>
     requestedCardId ? 'play' : showcasePlay ? 'select' : isJuniorSession ? 'menu' : state.karakter ? 'menu' : 'select',

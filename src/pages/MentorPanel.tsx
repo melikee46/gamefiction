@@ -98,6 +98,7 @@ export function MentorPanel() {
         ...(selectedJunior.rozetler.includes('dijital') ? ['s1'] : []),
         ...(selectedJunior.rozetler.includes('depolanmis-enerji') ? ['s2'] : []),
         ...(selectedJunior.rozetler.includes('tekrar') ? ['s3'] : []),
+        ...(selectedJunior.rozetler.includes('teknik') ? ['s4'] : []),
       ],
       goldBadge: isApproved,
       mentorApproved: isApproved,
